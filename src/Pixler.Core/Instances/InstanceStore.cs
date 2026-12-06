@@ -7,6 +7,12 @@ public interface IInstanceStore
 {
     Task<IReadOnlyList<MinecraftInstance>> LoadAsync(CancellationToken cancellationToken = default);
     Task SaveAsync(IReadOnlyList<MinecraftInstance> instances, CancellationToken cancellationToken = default);
+
+    /// <summary>Absolute game directory for an instance (created on demand by callers).</summary>
+    string GetGameDirectory(string instanceId);
+
+    /// <summary>Deletes an instance folder recursively.</summary>
+    Task DeleteInstanceDataAsync(string instanceId, CancellationToken cancellationToken = default);
 }
 
 public sealed class InstanceStore : IInstanceStore
@@ -25,6 +31,17 @@ public sealed class InstanceStore : IInstanceStore
     }
 
     private string InstancesIndexPath => Path.Combine(_paths.InstancesDirectory, "instances.json");
+
+    public string GetGameDirectory(string instanceId)
+    {
+        var safe = string.IsNullOrWhiteSpace(instanceId) ? Guid.NewGuid().ToString("N") : instanceId;
+        foreach (var invalid in Path.GetInvalidFileNameChars())
+        {
+            safe = safe.Replace(invalid, '_');
+        }
+
+        return Path.Combine(_paths.InstancesDirectory, safe);
+    }
 
     public async Task<IReadOnlyList<MinecraftInstance>> LoadAsync(CancellationToken cancellationToken = default)
     {
@@ -52,5 +69,16 @@ public sealed class InstanceStore : IInstanceStore
         }
 
         File.Move(tempPath, InstancesIndexPath, overwrite: true);
+    }
+
+    public Task DeleteInstanceDataAsync(string instanceId, CancellationToken cancellationToken = default)
+    {
+        var directory = GetGameDirectory(instanceId);
+        if (Directory.Exists(directory))
+        {
+            Directory.Delete(directory, recursive: true);
+        }
+
+        return Task.CompletedTask;
     }
 }

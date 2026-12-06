@@ -5,7 +5,7 @@ namespace Pixler.Core.Config;
 /// </summary>
 public sealed class AppConfig
 {
-    public int ConfigVersion { get; set; } = 1;
+    public int ConfigVersion { get; set; } = 2;
 
     public UiConfig Ui { get; set; } = new();
     public AnimationConfig Animations { get; set; } = new();
@@ -19,7 +19,20 @@ public sealed class UiConfig
 {
     public string Theme { get; set; } = "Midnight";
     public string Language { get; set; } = "system";
+
+    /// <summary>auto, fixed, or off.</summary>
+    public string AccentMode { get; set; } = "auto";
+
+    /// <summary>Accent used when <see cref="AccentMode"/> is fixed.</summary>
+    public string FixedAccent { get; set; } = "#7C6CFF";
+
     public bool UseNativeWindowDecorations { get; set; } = true;
+    public bool OnboardingCompleted { get; set; }
+
+    /// <summary>Library layout: grid or list.</summary>
+    public string LibraryView { get; set; } = "grid";
+
+    public string LastPage { get; set; } = "Home";
     public double WindowWidth { get; set; } = 1280;
     public double WindowHeight { get; set; } = 760;
 }
@@ -34,8 +47,12 @@ public sealed class AnimationConfig
 
 public sealed class JavaConfig
 {
-    /// <summary>auto or system</summary>
+    /// <summary>auto or system.</summary>
     public string Mode { get; set; } = "auto";
+
+    /// <summary>When true, Pixler downloads a matching runtime if none is found.</summary>
+    public bool AutoDownload { get; set; } = true;
+
     public string? CustomJavaPath { get; set; }
     public int MinMemoryMb { get; set; } = 1024;
     public int MaxMemoryMb { get; set; } = 4096;
@@ -45,13 +62,17 @@ public sealed class NetworkConfig
 {
     /// <summary>CurseForge API key. User-supplied; never committed.</summary>
     public string? CurseForgeApiKey { get; set; }
+
     public int MaxParallelDownloads { get; set; } = 4;
+
+    public string UserAgent { get; set; } = "PixlerLauncher/0.1.0 (contact: local-user)";
 }
 
 public sealed class UpdateConfig
 {
     public bool CheckForUpdates { get; set; } = true;
-    /// <summary>stable or beta</summary>
+
+    /// <summary>stable or beta.</summary>
     public string Channel { get; set; } = "stable";
 }
 
@@ -59,7 +80,8 @@ public sealed class AuthConfig
 {
     /// <summary>
     /// Microsoft OAuth client ID for the Pixler Launcher Azure app.
-    /// Must be configured by the user/developer; see README.
+    /// Can also be supplied via the PIXLER_MS_CLIENT_ID environment variable.
+    /// See docs/microsoft-auth.md.
     /// </summary>
     public string? MicrosoftClientId { get; set; }
 }
