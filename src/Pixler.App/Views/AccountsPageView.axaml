@@ -58,7 +58,7 @@
                 <StackPanel Spacing="14">
                     <StackPanel Spacing="3">
                         <TextBlock Text="Offline profile" FontSize="18" FontWeight="SemiBold" />
-                        <TextBlock Text="Play single-player without a Microsoft account. Online servers usually reject offline profiles." Classes="secondary" TextWrapping="Wrap" />
+                        <TextBlock Text="Microsoft accounts are required to play. Offline profiles cannot launch games in this build." Classes="secondary" TextWrapping="Wrap" />
                     </StackPanel>
                     <StackPanel Spacing="6">
                         <TextBlock Text="Username" Classes="caption" />

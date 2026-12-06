@@ -1,9 +1,11 @@
 using System.ComponentModel;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
+using Avalonia.Animation;
 using Microsoft.Extensions.DependencyInjection;
 using Pixler.App.Services;
 using Pixler.App.ViewModels;
@@ -81,6 +83,10 @@ public partial class MainWindow : Window
 
         switch (e.PropertyName)
         {
+            case nameof(MainWindowViewModel.CurrentPage):
+                ApplyPageTransition();
+                break;
+
             case nameof(MainWindowViewModel.IsCommandPaletteVisible) when _viewModel.IsCommandPaletteVisible:
                 Dispatcher.UIThread.Post(() =>
                 {
@@ -96,6 +102,22 @@ public partial class MainWindow : Window
                 });
                 break;
         }
+    }
+
+    private void ApplyPageTransition()
+    {
+        if (PageHost is null)
+        {
+            return;
+        }
+
+        var fade = new Avalonia.Animation.DoubleTransition();
+        fade.Duration = TimeSpan.FromMilliseconds(200);
+        fade.Property = Avalonia.Layout.Layoutable.OpacityProperty;
+        PageHost.Transitions = new Avalonia.Animation.Transitions
+        {
+            fade,
+        };
     }
 
     private void OnWindowKeyDown(object? sender, KeyEventArgs e)

@@ -195,9 +195,9 @@ public partial class ServersPageViewModel : PageViewModel
         }
 
         var account = _accounts.ActiveAccount;
-        if (account is null)
+        if (account?.IsMicrosoft != true)
         {
-            _shell.ShowToast("Sign in or add an offline profile to join a server.", ToastKind.Warning);
+            _shell.ShowToast("Add a Microsoft account to join a server.", ToastKind.Warning);
             _shell.Navigate("Accounts");
             return;
         }
