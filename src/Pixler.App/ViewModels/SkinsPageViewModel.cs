@@ -112,7 +112,7 @@ public partial class SkinsPageViewModel : PageViewModel
         StatusMessage = "Uploading skin...";
         try
         {
-            await _accounts.RefreshActiveAsync(ResolveClientId()).ConfigureAwait(true);
+            await _accounts.RefreshActiveAsync().ConfigureAwait(true);
             account = _accounts.ActiveAccount;
             if (account?.AccessToken is null)
             {
@@ -234,13 +234,6 @@ public partial class SkinsPageViewModel : PageViewModel
     }
 
     private void Refresh() => _ = ReloadAsync();
-
-    private string ResolveClientId()
-    {
-        var configured = _shell.Config.Current.Auth.MicrosoftClientId;
-        var env = Environment.GetEnvironmentVariable("PIXLER_MS_CLIENT_ID");
-        return !string.IsNullOrWhiteSpace(configured) ? configured!.Trim() : env?.Trim() ?? string.Empty;
-    }
 }
 
 public sealed class SkinItemViewModel

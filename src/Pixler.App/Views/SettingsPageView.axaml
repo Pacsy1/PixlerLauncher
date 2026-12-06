@@ -127,10 +127,6 @@
                             <TextBox Text="{Binding UserAgent}" FontFamily="{DynamicResource Font.Mono}" FontSize="11" />
                         </StackPanel>
                         <StackPanel Spacing="6">
-                            <TextBlock Text="Microsoft client ID" Classes="caption" />
-                            <TextBox Text="{Binding MicrosoftClientId}" PlaceholderText="Azure application client ID" FontFamily="{DynamicResource Font.Mono}" FontSize="11" />
-                        </StackPanel>
-                        <StackPanel Spacing="6">
                             <TextBlock Text="Update channel" Classes="caption" />
                             <ComboBox ItemsSource="{Binding UpdateChannels}" SelectedItem="{Binding UpdateChannel}" HorizontalAlignment="Stretch" MinHeight="40" />
                         </StackPanel>

@@ -78,10 +78,5 @@ public sealed class UpdateConfig
 
 public sealed class AuthConfig
 {
-    /// <summary>
-    /// Microsoft OAuth client ID for the Pixler Launcher Azure app.
-    /// Can also be supplied via the PIXLER_MS_CLIENT_ID environment variable.
-    /// See docs/microsoft-auth.md.
-    /// </summary>
-    public string? MicrosoftClientId { get; set; }
+    /// Microsoft OAuth client ID for the Pixler Launcher Azure app. Built into the launcher; not user-configurable.
 }

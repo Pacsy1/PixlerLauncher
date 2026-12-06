@@ -82,9 +82,6 @@ public partial class SettingsPageViewModel : PageViewModel
     public partial string UserAgent { get; set; } = string.Empty;
 
     [ObservableProperty]
-    public partial string MicrosoftClientId { get; set; } = string.Empty;
-
-    [ObservableProperty]
     public partial string UpdateChannel { get; set; } = "stable";
 
     [ObservableProperty]
@@ -144,7 +141,6 @@ public partial class SettingsPageViewModel : PageViewModel
         config.Network.CurseForgeApiKey = string.IsNullOrWhiteSpace(CurseForgeApiKey) ? null : CurseForgeApiKey.Trim();
         config.Network.MaxParallelDownloads = Math.Clamp(MaxParallelDownloads, 1, 32);
         config.Network.UserAgent = string.IsNullOrWhiteSpace(UserAgent) ? "PixlerLauncher/0.1.0 (contact: local-user)" : UserAgent.Trim();
-        config.Auth.MicrosoftClientId = string.IsNullOrWhiteSpace(MicrosoftClientId) ? null : MicrosoftClientId.Trim();
         config.Updates.Channel = UpdateChannel is "stable" or "beta" ? UpdateChannel : "stable";
 
         _shell.ApplyTheme();
@@ -239,7 +235,6 @@ public partial class SettingsPageViewModel : PageViewModel
         CurseForgeApiKey = config.Network.CurseForgeApiKey ?? string.Empty;
         MaxParallelDownloads = config.Network.MaxParallelDownloads;
         UserAgent = config.Network.UserAgent;
-        MicrosoftClientId = config.Auth.MicrosoftClientId ?? string.Empty;
         UpdateChannel = config.Updates.Channel;
     }
 }

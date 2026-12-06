@@ -9,12 +9,12 @@ public interface IAccountManager
     event EventHandler? Changed;
 
     Task LoadAsync(CancellationToken cancellationToken = default);
-    Task<DeviceCodeInfo> BeginMicrosoftSignInAsync(string clientId, CancellationToken cancellationToken = default);
-    Task<MinecraftAccount> CompleteMicrosoftSignInAsync(string clientId, DeviceCodeInfo deviceCode, IProgress<string>? progress, CancellationToken cancellationToken = default);
+    Task<DeviceCodeInfo> BeginMicrosoftSignInAsync(CancellationToken cancellationToken = default);
+    Task<MinecraftAccount> CompleteMicrosoftSignInAsync(DeviceCodeInfo deviceCode, IProgress<string>? progress, CancellationToken cancellationToken = default);
     Task<MinecraftAccount> AddOfflineAccountAsync(string username, CancellationToken cancellationToken = default);
     Task SetActiveAsync(string accountId, CancellationToken cancellationToken = default);
     Task RemoveAsync(string accountId, CancellationToken cancellationToken = default);
-    Task RefreshActiveAsync(string clientId, CancellationToken cancellationToken = default);
+    Task RefreshActiveAsync(CancellationToken cancellationToken = default);
     Task UpdateProfileAsync(MinecraftAccount account, CancellationToken cancellationToken = default);
 }
 
@@ -52,13 +52,12 @@ public sealed class AccountManager : IAccountManager
         Changed?.Invoke(this, EventArgs.Empty);
     }
 
-    public Task<DeviceCodeInfo> BeginMicrosoftSignInAsync(string clientId, CancellationToken cancellationToken = default)
+    public Task<DeviceCodeInfo> BeginMicrosoftSignInAsync(CancellationToken cancellationToken = default)
     {
-        return _auth.BeginDeviceCodeAsync(clientId, cancellationToken);
+        return _auth.BeginDeviceCodeAsync(cancellationToken);
     }
 
     public async Task<MinecraftAccount> CompleteMicrosoftSignInAsync(
-        string clientId,
         DeviceCodeInfo deviceCode,
         IProgress<string>? progress,
         CancellationToken cancellationToken = default)
@@ -70,11 +69,11 @@ public sealed class AccountManager : IAccountManager
         {
             cancellationToken.ThrowIfCancellationRequested();
             progress?.Report("Waiting for you to finish signing in...");
-            var token = await _auth.PollTokenAsync(clientId, deviceCode.DeviceCode, cancellationToken).ConfigureAwait(false);
+            var token = await _auth.PollTokenAsync(deviceCode.DeviceCode, cancellationToken).ConfigureAwait(false);
             if (token is not null)
             {
                 progress?.Report("Loading your Minecraft profile...");
-                var account = await _auth.CompleteSignInAsync(clientId, token, cancellationToken).ConfigureAwait(false);
+                var account = await _auth.CompleteSignInAsync(token, cancellationToken).ConfigureAwait(false);
                 await UpsertAsync(account, cancellationToken).ConfigureAwait(false);
                 return account;
             }
@@ -148,7 +147,7 @@ public sealed class AccountManager : IAccountManager
         Changed?.Invoke(this, EventArgs.Empty);
     }
 
-    public async Task RefreshActiveAsync(string clientId, CancellationToken cancellationToken = default)
+    public async Task RefreshActiveAsync(CancellationToken cancellationToken = default)
     {
         var account = ActiveAccount;
         if (account is null || !account.IsMicrosoft)
@@ -163,7 +162,7 @@ public sealed class AccountManager : IAccountManager
 
         try
         {
-            var refreshed = await _auth.RefreshAsync(account, clientId, cancellationToken).ConfigureAwait(false);
+            var refreshed = await _auth.RefreshAsync(account, cancellationToken).ConfigureAwait(false);
             await UpsertAsync(refreshed, cancellationToken).ConfigureAwait(false);
         }
         catch (Exception ex) when (ex is MicrosoftAuthException or HttpRequestException)

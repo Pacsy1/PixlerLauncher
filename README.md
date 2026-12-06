@@ -42,17 +42,13 @@ dotnet test PixlerLauncher.slnx -c Debug
 
 ## Microsoft authentication setup
 
-Pixler uses the OAuth2 device code flow against the Microsoft identity platform.
+Pixler uses the OAuth2 device code flow against the Microsoft identity platform with a client ID built into this build.
 
-1. Register an application in the [Azure portal](https://portal.azure.com/) → **App registrations** → **New registration**.
-2. Choose the **Device code flow** (or "Mobile and desktop applications" platform) and add a redirect/redirect URI such as `http://localhost` if required by your registration type.
-3. Copy the **Application (client) ID**.
-4. Provide it to Pixler either:
-   - through the Accounts screen in the app (validated as a GUID), or
-   - via the `PIXLER_MS_CLIENT_ID` environment variable, or
-   - in the config file under `auth.microsoftClientId`.
+- The built-in application (client) ID is: `9937b498-175c-4bd7-8997-c492dcfb7948`
+- Sign in with device code from the **Accounts** screen; Pixler exchanges the code for the Minecraft token automatically.
+- Offline profiles can be used immediately without Microsoft sign-in.
 
-Without a client ID the app shows the device-code screen only after one is configured; offline profiles can be used immediately.
+The client ID is not user-configurable in this build.
 
 ## CurseForge API key setup
 

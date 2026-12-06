@@ -87,7 +87,7 @@ public partial class MainWindowViewModel : ViewModelBase, IShell
         HomePage = new HomePageViewModel(this, launcher, accounts, shell);
         LibraryPage = new LibraryPageViewModel(this, instanceStore, shell, launcher);
         DiscoverPage = new DiscoverPageViewModel(this, modrinth, curseForge, installer, shell);
-        AccountsPage = new AccountsPageViewModel(this, accounts, microsoft, configService, shell, launcher);
+        AccountsPage = new AccountsPageViewModel(this, accounts, microsoft, shell, launcher);
         SettingsPage = new SettingsPageViewModel(this, configService, theme, java, shell);
         ServersPage = new ServersPageViewModel(this, servers, ping, launcher, accounts, shell);
         SkinsPage = new SkinsPageViewModel(this, skins, accounts, shell);

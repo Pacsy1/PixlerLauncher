@@ -206,7 +206,7 @@ public partial class ServersPageViewModel : PageViewModel
         {
             if (account.IsMicrosoft)
             {
-                await _accounts.RefreshActiveAsync(ResolveClientId()).ConfigureAwait(true);
+                await _accounts.RefreshActiveAsync().ConfigureAwait(true);
                 account = _accounts.ActiveAccount;
                 if (account?.IsMicrosoft != true || string.IsNullOrWhiteSpace(account.AccessToken))
                 {
@@ -271,13 +271,6 @@ public partial class ServersPageViewModel : PageViewModel
     {
         OnPropertyChanged(nameof(HasServers));
         OnPropertyChanged(nameof(HasNoServers));
-    }
-
-    private string ResolveClientId()
-    {
-        var configured = _shell.Config.Current.Auth.MicrosoftClientId;
-        var env = Environment.GetEnvironmentVariable("PIXLER_MS_CLIENT_ID");
-        return !string.IsNullOrWhiteSpace(configured) ? configured!.Trim() : env?.Trim() ?? string.Empty;
     }
 }
 

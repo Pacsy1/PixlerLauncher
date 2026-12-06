@@ -39,20 +39,22 @@ public sealed class MicrosoftAuthException : Exception
 
 public interface IMicrosoftAuthService
 {
-    Task<DeviceCodeInfo> BeginDeviceCodeAsync(string clientId, CancellationToken cancellationToken = default);
+    Task<DeviceCodeInfo> BeginDeviceCodeAsync(CancellationToken cancellationToken = default);
 
     /// <summary>Returns null while the user has not finished signing in.</summary>
-    Task<MicrosoftToken?> PollTokenAsync(string clientId, string deviceCode, CancellationToken cancellationToken = default);
+    Task<MicrosoftToken?> PollTokenAsync(string deviceCode, CancellationToken cancellationToken = default);
 
-    Task<MinecraftAccount> CompleteSignInAsync(string clientId, MicrosoftToken token, CancellationToken cancellationToken = default);
+    Task<MinecraftAccount> CompleteSignInAsync(MicrosoftToken token, CancellationToken cancellationToken = default);
 
-    Task<MinecraftAccount> RefreshAsync(MinecraftAccount account, string clientId, CancellationToken cancellationToken = default);
+    Task<MinecraftAccount> RefreshAsync(MinecraftAccount account, CancellationToken cancellationToken = default);
 
     Task<MinecraftProfileInfo?> GetProfileAsync(string minecraftAccessToken, CancellationToken cancellationToken = default);
 }
 
 public sealed class MicrosoftAuthService : IMicrosoftAuthService
 {
+    public const string ClientId = "9937b498-175c-4bd7-8997-c492dcfb7948";
+
     private const string DeviceCodeEndpoint = "https://login.microsoftonline.com/consumers/oauth2/v2.0/devicecode";
     private const string TokenEndpoint = "https://login.microsoftonline.com/consumers/oauth2/v2.0/token";
     private const string Scope = "XboxLive.signin offline_access";
@@ -64,15 +66,13 @@ public sealed class MicrosoftAuthService : IMicrosoftAuthService
         _http = http;
     }
 
-    public static bool IsConfigured(string? clientId) =>
-        !string.IsNullOrWhiteSpace(clientId) && Guid.TryParse(clientId.Trim(), out _);
+    public static bool IsConfigured() => !string.IsNullOrWhiteSpace(ClientId) && Guid.TryParse(ClientId.Trim(), out _);
 
-    public async Task<DeviceCodeInfo> BeginDeviceCodeAsync(string clientId, CancellationToken cancellationToken = default)
+    public async Task<DeviceCodeInfo> BeginDeviceCodeAsync(CancellationToken cancellationToken = default)
     {
-        clientId = ValidateClientId(clientId);
         using var content = new FormUrlEncodedContent(new Dictionary<string, string>
         {
-            ["client_id"] = clientId,
+            ["client_id"] = ClientId,
             ["scope"] = Scope,
         });
 
@@ -95,12 +95,11 @@ public sealed class MicrosoftAuthService : IMicrosoftAuthService
             root.TryGetProperty("message", out var message) ? message.GetString() ?? string.Empty : string.Empty);
     }
 
-    public async Task<MicrosoftToken?> PollTokenAsync(string clientId, string deviceCode, CancellationToken cancellationToken = default)
+    public async Task<MicrosoftToken?> PollTokenAsync(string deviceCode, CancellationToken cancellationToken = default)
     {
-        clientId = ValidateClientId(clientId);
         using var content = new FormUrlEncodedContent(new Dictionary<string, string>
         {
-            ["client_id"] = clientId,
+            ["client_id"] = ClientId,
             ["grant_type"] = "urn:ietf:params:oauth:grant-type:device_code",
             ["device_code"] = deviceCode,
         });
@@ -136,17 +135,16 @@ public sealed class MicrosoftAuthService : IMicrosoftAuthService
         }
     }
 
-    public async Task<MinecraftAccount> RefreshAsync(MinecraftAccount account, string clientId, CancellationToken cancellationToken = default)
+    public async Task<MinecraftAccount> RefreshAsync(MinecraftAccount account, CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(account.RefreshToken))
         {
             throw new MicrosoftAuthException("This account needs to sign in again.", "missing_refresh_token");
         }
 
-        clientId = ValidateClientId(clientId);
         using var content = new FormUrlEncodedContent(new Dictionary<string, string>
         {
-            ["client_id"] = clientId,
+            ["client_id"] = ClientId,
             ["grant_type"] = "refresh_token",
             ["refresh_token"] = account.RefreshToken,
             ["scope"] = Scope,
@@ -171,14 +169,14 @@ public sealed class MicrosoftAuthService : IMicrosoftAuthService
             root.TryGetProperty("expires_in", out var expires) ? expires.GetInt32() : 3600,
             root.TryGetProperty("scope", out var scope) ? scope.GetString() ?? Scope : Scope);
 
-        var refreshed = await CompleteSignInAsync(clientId, token, cancellationToken).ConfigureAwait(false);
+        var refreshed = await CompleteSignInAsync(token, cancellationToken).ConfigureAwait(false);
         refreshed.Id = account.Id;
         refreshed.AddedAt = account.AddedAt;
         refreshed.LastUsedAt = DateTimeOffset.UtcNow;
         return refreshed;
     }
 
-    public async Task<MinecraftAccount> CompleteSignInAsync(string clientId, MicrosoftToken token, CancellationToken cancellationToken = default)
+    public async Task<MinecraftAccount> CompleteSignInAsync(MicrosoftToken token, CancellationToken cancellationToken = default)
     {
         var (xblToken, userHash, xuid) = await XboxAuthenticateAsync(token.AccessToken, cancellationToken).ConfigureAwait(false);
         var (xstsToken, _) = await XstsAuthorizeAsync(xblToken, cancellationToken).ConfigureAwait(false);
@@ -364,17 +362,6 @@ public sealed class MicrosoftAuthService : IMicrosoftAuthService
         {
             return "Xbox Live authorization failed. Try signing in again.";
         }
-    }
-
-    private static string ValidateClientId(string clientId)
-    {
-        if (!IsConfigured(clientId))
-        {
-            throw new MicrosoftAuthException(
-                "Microsoft sign-in needs an Azure application client ID. Add one in Settings, Accounts, or set PIXLER_MS_CLIENT_ID.");
-        }
-
-        return clientId.Trim();
     }
 
     private static string? TryReadErrorCode(string body)

@@ -3,7 +3,6 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Pixler.App.Services;
 using Pixler.Auth;
-using Pixler.Core.Config;
 
 namespace Pixler.App.ViewModels;
 
@@ -12,7 +11,6 @@ public partial class AccountsPageViewModel : PageViewModel, IDisposable
     private readonly IShell _shell;
     private readonly IAccountManager _accounts;
     private readonly IMicrosoftAuthService _microsoft;
-    private readonly IConfigService _config;
     private readonly IShellService _shellService;
     private CancellationTokenSource? _deviceCts;
 
@@ -20,20 +18,17 @@ public partial class AccountsPageViewModel : PageViewModel, IDisposable
         IShell shell,
         IAccountManager accounts,
         IMicrosoftAuthService microsoft,
-        IConfigService config,
         IShellService shellService,
         Pixler.Core.Launch.ILauncherService launcher)
     {
         _shell = shell;
         _accounts = accounts;
         _microsoft = microsoft;
-        _config = config;
         _shellService = shellService;
         _ = launcher;
 
         Profiles = [];
         _accounts.Changed += (_, _) => Avalonia.Threading.Dispatcher.UIThread.Post(Refresh);
-        ClientId = ResolveConfiguredClientId();
         Refresh();
     }
 
@@ -42,9 +37,6 @@ public partial class AccountsPageViewModel : PageViewModel, IDisposable
     public override string Description => "Microsoft accounts and offline profiles.";
 
     public ObservableCollection<AccountViewModel> Profiles { get; }
-
-    [ObservableProperty]
-    public partial string ClientId { get; set; }
 
     [ObservableProperty]
     public partial string OfflineUsername { get; set; } = string.Empty;
@@ -70,14 +62,14 @@ public partial class AccountsPageViewModel : PageViewModel, IDisposable
     public bool HasProfiles => Profiles.Count > 0;
     public bool HasNoProfiles => Profiles.Count == 0;
     public bool HasActiveAccount => _accounts.ActiveAccount is not null;
-    public bool IsMicrosoftConfigured => MicrosoftAuthService.IsConfigured(ClientId);
+    public static bool IsMicrosoftConfigured => MicrosoftAuthService.IsConfigured();
     public bool IsDeviceFlowHidden => !IsDeviceFlowVisible;
 
     public string ActiveName => _accounts.ActiveAccount?.Username ?? "Not signed in";
     public string ActiveType => _accounts.ActiveAccount?.IsMicrosoft == true ? "Microsoft account" : "Offline profile";
     public string ActiveInitial => _accounts.ActiveAccount?.Initial ?? "?";
     public string ActiveUuid => string.IsNullOrWhiteSpace(_accounts.ActiveAccount?.Uuid) ? "—" : _accounts.ActiveAccount!.Uuid;
-    public string ConfigHint => IsMicrosoftConfigured
+    public static string ConfigHint => IsMicrosoftConfigured
         ? "Device code sign-in is ready."
         : "Add the Azure application client ID for your Pixler build, or set PIXLER_MS_CLIENT_ID.";
 
@@ -88,37 +80,14 @@ public partial class AccountsPageViewModel : PageViewModel, IDisposable
     }
 
     [RelayCommand]
-    private async Task SaveClientIdAsync()
-    {
-        var value = ClientId?.Trim() ?? string.Empty;
-        if (value.Length > 0 && !Guid.TryParse(value, out _))
-        {
-            AccountError = "A Microsoft client ID is a GUID, for example 00000000-0000-0000-0000-000000000000.";
-            return;
-        }
-
-        _config.Current.Auth.MicrosoftClientId = value.Length == 0 ? null : value;
-        await _shell.SaveConfigAsync().ConfigureAwait(true);
-        AccountError = string.Empty;
-        OnPropertyChanged(nameof(IsMicrosoftConfigured));
-        OnPropertyChanged(nameof(ConfigHint));
-        _shell.ShowToast("Microsoft client ID saved.", ToastKind.Success);
-    }
-
-    [RelayCommand]
     private async Task BeginMicrosoftSignInAsync()
     {
         AccountError = string.Empty;
-        if (!MicrosoftAuthService.IsConfigured(ClientId))
-        {
-            AccountError = "Set a Microsoft client ID first.";
-            return;
-        }
 
         try
         {
             IsWaitingForSignIn = true;
-            var info = await _microsoft.BeginDeviceCodeAsync(ClientId.Trim()).ConfigureAwait(true);
+            var info = await _microsoft.BeginDeviceCodeAsync().ConfigureAwait(true);
             _deviceCts?.Cancel();
             _deviceCts = new CancellationTokenSource();
 
@@ -130,7 +99,7 @@ public partial class AccountsPageViewModel : PageViewModel, IDisposable
             IsDeviceFlowVisible = true;
             OnPropertyChanged(nameof(IsDeviceFlowHidden));
 
-            _ = PollDeviceCodeAsync(ClientId.Trim(), info, _deviceCts.Token);
+            _ = PollDeviceCodeAsync(info, _deviceCts.Token);
         }
         catch (Exception ex)
         {
@@ -139,13 +108,13 @@ public partial class AccountsPageViewModel : PageViewModel, IDisposable
         }
     }
 
-    private async Task PollDeviceCodeAsync(string clientId, DeviceCodeInfo info, CancellationToken cancellationToken)
+    private async Task PollDeviceCodeAsync(DeviceCodeInfo info, CancellationToken cancellationToken)
     {
         try
         {
             var progress = new Progress<string>(message =>
                 Avalonia.Threading.Dispatcher.UIThread.Post(() => DeviceStatus = message));
-            var account = await _accounts.CompleteMicrosoftSignInAsync(clientId, info, progress, cancellationToken).ConfigureAwait(true);
+            var account = await _accounts.CompleteMicrosoftSignInAsync(info, progress, cancellationToken).ConfigureAwait(true);
 
             await Avalonia.Threading.Dispatcher.UIThread.InvokeAsync(() =>
             {
@@ -266,7 +235,7 @@ public partial class AccountsPageViewModel : PageViewModel, IDisposable
         {
             if (account.IsMicrosoft)
             {
-                await _accounts.RefreshActiveAsync(ClientId?.Trim() ?? ResolveConfiguredClientId()).ConfigureAwait(true);
+                await _accounts.RefreshActiveAsync().ConfigureAwait(true);
             }
 
             await _accounts.UpdateProfileAsync(account).ConfigureAwait(true);
@@ -297,17 +266,6 @@ public partial class AccountsPageViewModel : PageViewModel, IDisposable
         OnPropertyChanged(nameof(ActiveUuid));
         OnPropertyChanged(nameof(IsMicrosoftConfigured));
         OnPropertyChanged(nameof(ConfigHint));
-    }
-
-    private string ResolveConfiguredClientId()
-    {
-        var configured = _config.Current.Auth.MicrosoftClientId;
-        if (!string.IsNullOrWhiteSpace(configured))
-        {
-            return configured!.Trim();
-        }
-
-        return Environment.GetEnvironmentVariable("PIXLER_MS_CLIENT_ID")?.Trim() ?? string.Empty;
     }
 
     public void Dispose()

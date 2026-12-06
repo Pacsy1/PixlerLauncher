@@ -149,7 +149,7 @@ public partial class HomePageViewModel : PageViewModel
         {
             if (account.IsMicrosoft)
             {
-                await _accounts.RefreshActiveAsync(ResolveClientId()).ConfigureAwait(true);
+                await _accounts.RefreshActiveAsync().ConfigureAwait(true);
                 account = _accounts.ActiveAccount;
                 if (account?.IsMicrosoft != true || string.IsNullOrWhiteSpace(account.AccessToken))
                 {
@@ -245,13 +245,6 @@ public partial class HomePageViewModel : PageViewModel
         {
             _shell.SelectInstance(instance);
         }
-    }
-
-    private string ResolveClientId()
-    {
-        var configured = _shell.Config.Current.Auth.MicrosoftClientId;
-        var env = Environment.GetEnvironmentVariable("PIXLER_MS_CLIENT_ID");
-        return !string.IsNullOrWhiteSpace(configured) ? configured!.Trim() : env?.Trim() ?? string.Empty;
     }
 
     private void OnProgress(object? sender, LaunchProgress progress)
