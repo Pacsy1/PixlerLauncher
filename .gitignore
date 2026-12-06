@@ -1,0 +1,82 @@
+## .NET / Avalonia
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rm/
+[Aa]rm64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio
+.vs/
+*.nupkg
+*.snupkg
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Rider / JetBrains
+.idea/
+*.sln.iml
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Avalonia
+*.axaml.cs.bak
+
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Test results
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+
+# Publish / packaging outputs
+publish/
+dist/
+out/
+*.AppImage
+*.deb
+*.rpm
+*.pkg.tar.*
+*.flatpak
+*.msix
+*.msi
+*.exe.setup
+
+# Local user data (portable mode)
+portable-data/
+
+# Secrets / local config
+*.local.json
+.env
+.env.*
+
+# Rider
+*.DotSettings.user

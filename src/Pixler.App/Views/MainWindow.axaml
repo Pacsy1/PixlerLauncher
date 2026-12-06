@@ -1,0 +1,91 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Pixler.App.ViewModels"
+        x:Class="Pixler.App.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="{Binding Title}"
+        Width="1100"
+        Height="720"
+        MinWidth="900"
+        MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="#0F1117">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel />
+    </Design.DataContext>
+
+    <Grid RowDefinitions="Auto,* ,Auto">
+        <!-- Top bar -->
+        <Border Grid.Row="0" Padding="24,20" Background="#161A22" BorderBrush="#2A2F3A" BorderThickness="0,0,0,1">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <StackPanel Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+                    <Border Width="44" Height="44" CornerRadius="12" ClipToBounds="True">
+                        <Image x:Name="LogoImage" Width="44" Height="44" Stretch="UniformToFill" />
+                    </Border>
+                    <StackPanel VerticalAlignment="Center" Spacing="2">
+                        <TextBlock Text="Pixler Launcher" FontSize="22" FontWeight="SemiBold" Foreground="#F4F7FB" />
+                        <TextBlock Text="Minecraft: Java Edition" FontSize="12" Foreground="#9AA5B5" />
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                    <Border Background="#1E2633" CornerRadius="8" Padding="10,6">
+                        <TextBlock Text="Milestone 1" Foreground="#8FD7C2" FontSize="12" />
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Body -->
+        <Grid Grid.Row="1" Margin="28" ColumnDefinitions="2*,*" ColumnSpacing="20">
+            <Border Background="#161A22" CornerRadius="16" Padding="28" BorderBrush="#2A2F3A" BorderThickness="1">
+                <StackPanel Spacing="18">
+                    <TextBlock Text="Welcome to Pixler" FontSize="32" FontWeight="Bold" Foreground="#F4F7FB" />
+                    <TextBlock Text="A customizable, animated, cross-platform Minecraft launcher."
+                               FontSize="15"
+                               Foreground="#AAB4C3"
+                               TextWrapping="Wrap" />
+                    <Border Background="#10141B" CornerRadius="12" Padding="18" BorderBrush="#2A2F3A" BorderThickness="1">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="Foundation status" FontSize="14" FontWeight="SemiBold" Foreground="#E8EDF5" />
+                            <TextBlock Text="• Avalonia UI shell with MVVM" Foreground="#B8C3D3" />
+                            <TextBlock Text="• Dependency injection (Microsoft.Extensions.DependencyInjection)" Foreground="#B8C3D3" />
+                            <TextBlock Text="• Structured logging with Serilog (console + rolling file)" Foreground="#B8C3D3" />
+                            <TextBlock Text="• OS-correct data paths with portable mode support" Foreground="#B8C3D3" />
+                            <TextBlock Text="• Runtime-loaded logo from assets/logo.png with safe fallback" Foreground="#B8C3D3" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Background="#161A22" CornerRadius="16" Padding="24" BorderBrush="#2A2F3A" BorderThickness="1">
+                <StackPanel Spacing="14">
+                    <TextBlock Text="Environment" FontSize="18" FontWeight="SemiBold" Foreground="#F4F7FB" />
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Data root" FontSize="12" Foreground="#8F9AAC" />
+                        <TextBlock Text="{Binding DataRoot}" Foreground="#DCE5F2" TextWrapping="Wrap" FontSize="12" />
+                    </StackPanel>
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Portable mode" FontSize="12" Foreground="#8F9AAC" />
+                        <TextBlock Text="{Binding IsPortable}" Foreground="#DCE5F2" FontSize="12" />
+                    </StackPanel>
+                    <Border Background="#10141B" CornerRadius="10" Padding="12" Margin="0,10,0,0">
+                        <TextBlock Text="Next milestones will add auth, version management, launching, themes, widgets, animations, plugins, and more."
+                                   Foreground="#AAB4C3"
+                                   TextWrapping="Wrap"
+                                   FontSize="12" />
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Status bar -->
+        <Border Grid.Row="2" Padding="20,12" Background="#12161E" BorderBrush="#2A2F3A" BorderThickness="0,1,0,0">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="{Binding StatusText}" Foreground="#9AA5B5" FontSize="12" />
+                <TextBlock Grid.Column="1" Text="v0.1.0 foundation" Foreground="#6F7C90" FontSize="12" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

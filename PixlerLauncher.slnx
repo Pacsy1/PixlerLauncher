@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Pixler.App/Pixler.App.csproj" />
+    <Project Path="src/Pixler.Auth/Pixler.Auth.csproj" />
+    <Project Path="src/Pixler.Content/Pixler.Content.csproj" />
+    <Project Path="src/Pixler.Core/Pixler.Core.csproj" />
+    <Project Path="src/Pixler.Plugins.Abstractions/Pixler.Plugins.Abstractions.csproj" />
+    <Project Path="src/Pixler.Plugins/Pixler.Plugins.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Pixler.Tests/Pixler.Tests.csproj" />
+  </Folder>
+</Solution>
