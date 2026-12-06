@@ -4,88 +4,193 @@
         x:Class="Pixler.App.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Title="{Binding Title}"
-        Width="1100"
-        Height="720"
-        MinWidth="900"
+        Width="1280"
+        Height="760"
+        MinWidth="960"
         MinHeight="600"
         WindowStartupLocation="CenterScreen"
-        Background="#0F1117">
+        Background="{StaticResource AppBackgroundBrush}">
 
-    <Design.DataContext>
-        <vm:MainWindowViewModel />
-    </Design.DataContext>
-
-    <Grid RowDefinitions="Auto,* ,Auto">
-        <!-- Top bar -->
-        <Border Grid.Row="0" Padding="24,20" Background="#161A22" BorderBrush="#2A2F3A" BorderThickness="0,0,0,1">
-            <Grid ColumnDefinitions="Auto,*,Auto">
-                <StackPanel Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
-                    <Border Width="44" Height="44" CornerRadius="12" ClipToBounds="True">
-                        <Image x:Name="LogoImage" Width="44" Height="44" Stretch="UniformToFill" />
+    <Grid ColumnDefinitions="72,*">
+        <!-- Left rail -->
+        <Border Grid.Column="0"
+                Background="{StaticResource PanelBackgroundBrush}"
+                BorderBrush="{StaticResource BorderSubtleBrush}"
+                BorderThickness="0,0,1,0"
+                Padding="12,16">
+            <Grid RowDefinitions="Auto,*,Auto">
+                <StackPanel Spacing="16" HorizontalAlignment="Center">
+                    <Border Width="44" Height="44" CornerRadius="10" ClipToBounds="True"
+                            Background="{StaticResource RaisedBackgroundBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1">
+                        <Image x:Name="LogoImage" Width="44" Height="44" Stretch="UniformToFill"
+                               RenderOptions.BitmapInterpolationMode="HighQuality" />
                     </Border>
-                    <StackPanel VerticalAlignment="Center" Spacing="2">
-                        <TextBlock Text="Pixler Launcher" FontSize="22" FontWeight="SemiBold" Foreground="#F4F7FB" />
-                        <TextBlock Text="Minecraft: Java Edition" FontSize="12" Foreground="#9AA5B5" />
-                    </StackPanel>
                 </StackPanel>
 
-                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-                    <Border Background="#1E2633" CornerRadius="8" Padding="10,6">
-                        <TextBlock Text="Milestone 1" Foreground="#8FD7C2" FontSize="12" />
-                    </Border>
+                <StackPanel Grid.Row="1" Spacing="8" Margin="0,28,0,0" HorizontalAlignment="Center">
+                    <Button Classes="nav selected" Width="44" Height="44" Content="H" ToolTip.Tip="Home" Command="{Binding NavigateCommand}" CommandParameter="Home" />
+                    <Button Classes="nav" Width="44" Height="44" Content="L" ToolTip.Tip="Library" Command="{Binding NavigateCommand}" CommandParameter="Library" />
+                    <Button Classes="nav" Width="44" Height="44" Content="D" ToolTip.Tip="Discover" Command="{Binding NavigateCommand}" CommandParameter="Discover" />
+                    <Button Classes="nav" Width="44" Height="44" Content="S" ToolTip.Tip="Skins" Command="{Binding NavigateCommand}" CommandParameter="Skins" />
+                    <Button Classes="nav" Width="44" Height="44" Content="Sv" ToolTip.Tip="Servers" Command="{Binding NavigateCommand}" CommandParameter="Servers" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="2" Spacing="8" HorizontalAlignment="Center">
+                    <Button Classes="nav" Width="44" Height="44" Content="A" ToolTip.Tip="Accounts (coming soon)" Command="{Binding NavigateCommand}" CommandParameter="Accounts" />
+                    <Button Classes="nav" Width="44" Height="44" Content="⚙" ToolTip.Tip="Settings" Command="{Binding NavigateCommand}" CommandParameter="Settings" />
                 </StackPanel>
             </Grid>
         </Border>
 
-        <!-- Body -->
-        <Grid Grid.Row="1" Margin="28" ColumnDefinitions="2*,*" ColumnSpacing="20">
-            <Border Background="#161A22" CornerRadius="16" Padding="28" BorderBrush="#2A2F3A" BorderThickness="1">
-                <StackPanel Spacing="18">
-                    <TextBlock Text="Welcome to Pixler" FontSize="32" FontWeight="Bold" Foreground="#F4F7FB" />
-                    <TextBlock Text="A customizable, animated, cross-platform Minecraft launcher."
-                               FontSize="15"
-                               Foreground="#AAB4C3"
-                               TextWrapping="Wrap" />
-                    <Border Background="#10141B" CornerRadius="12" Padding="18" BorderBrush="#2A2F3A" BorderThickness="1">
-                        <StackPanel Spacing="10">
-                            <TextBlock Text="Foundation status" FontSize="14" FontWeight="SemiBold" Foreground="#E8EDF5" />
-                            <TextBlock Text="• Avalonia UI shell with MVVM" Foreground="#B8C3D3" />
-                            <TextBlock Text="• Dependency injection (Microsoft.Extensions.DependencyInjection)" Foreground="#B8C3D3" />
-                            <TextBlock Text="• Structured logging with Serilog (console + rolling file)" Foreground="#B8C3D3" />
-                            <TextBlock Text="• OS-correct data paths with portable mode support" Foreground="#B8C3D3" />
-                            <TextBlock Text="• Runtime-loaded logo from assets/logo.png with safe fallback" Foreground="#B8C3D3" />
+        <!-- Main content -->
+        <Grid Grid.Column="1" RowDefinitions="*,Auto">
+            <ScrollViewer Grid.Row="0" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="0">
+                    <!-- Hero band -->
+                    <Border MinHeight="360" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,0,0,1">
+                        <Grid>
+                            <!-- Original procedural-ish panorama feel using layered blocks (no Mojang assets) -->
+                            <Grid>
+                                <Border>
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                                            <GradientStop Color="{StaticResource HeroSkyTopColor}" Offset="0" />
+                                            <GradientStop Color="{StaticResource HeroSkyBottomColor}" Offset="0.45" />
+                                            <GradientStop Color="{StaticResource HeroLandTopColor}" Offset="0.46" />
+                                            <GradientStop Color="{StaticResource HeroLandBottomColor}" Offset="1" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                </Border>
+                                <!-- Blocky hills -->
+                                <Canvas HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Opacity="0.45">
+                                    <Border Canvas.Left="40" Canvas.Top="170" Width="120" Height="120" Background="{StaticResource HillBrushA}" />
+                                    <Border Canvas.Left="140" Canvas.Top="130" Width="140" Height="160" Background="{StaticResource HillBrushB}" />
+                                    <Border Canvas.Left="260" Canvas.Top="150" Width="180" Height="140" Background="{StaticResource HillBrushC}" />
+                                    <Border Canvas.Left="430" Canvas.Top="110" Width="120" Height="180" Background="{StaticResource HillBrushD}" />
+                                    <Border Canvas.Left="540" Canvas.Top="160" Width="220" Height="130" Background="{StaticResource HillBrushE}" />
+                                    <Border Canvas.Left="760" Canvas.Top="120" Width="160" Height="170" Background="{StaticResource HillBrushF}" />
+                                    <Border Canvas.Left="900" Canvas.Top="150" Width="200" Height="140" Background="{StaticResource HillBrushG}" />
+                                </Canvas>
+                                <Border Background="{StaticResource HeroDimBrush}" />
+                            </Grid>
+
+                            <Grid Margin="48,40" RowDefinitions="Auto,*,Auto" MaxWidth="1200" HorizontalAlignment="Left">
+                                <StackPanel Spacing="8">
+                                    <Border Background="{StaticResource HeroBadgeBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1"
+                                            CornerRadius="8" Padding="10,6" HorizontalAlignment="Left">
+                                        <TextBlock Text="Home" Foreground="{StaticResource TextSecondaryBrush}" FontSize="12" />
+                                    </Border>
+                                    <TextBlock Text="{Binding SelectedInstance.Name}" FontFamily="{StaticResource Font.Display}" FontSize="48" FontWeight="Bold" />
+                                    <TextBlock Text="{Binding SelectedVersionLine}" FontSize="16" Foreground="{StaticResource TextSecondaryBrush}" />
+                                    <TextBlock Text="{Binding SelectedSummary}" FontSize="14" Foreground="{StaticResource AshBrush}" Margin="0,4,0,0" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="12" Margin="0,28,0,0">
+                                    <!-- Play button: the only Glowstone element -->
+                                    <Button Classes="play" Command="{Binding PlayCommand}" MinWidth="200">
+                                        <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center">
+                                            <TextBlock Text="▶" FontSize="16" Foreground="{StaticResource TextOnGlowstoneBrush}" VerticalAlignment="Center" />
+                                            <TextBlock Text="{Binding PlayButtonText}" Foreground="{StaticResource TextOnGlowstoneBrush}" FontFamily="{StaticResource Font.Display}" FontSize="20" FontWeight="Bold" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Content="Instance settings" Command="{Binding NavigateCommand}" CommandParameter="Instance settings" MinWidth="140" />
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <!-- Hotbar + info area -->
+                    <Border Padding="32,24,32,32">
+                        <StackPanel Spacing="24" MaxWidth="1200">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <StackPanel Spacing="4">
+                                    <TextBlock Text="Pinned instances" FontSize="20" FontFamily="{StaticResource Font.Display}" FontWeight="SemiBold" />
+                                    <TextBlock Text="Pick a slot to switch the active instance. Keys 1 to 9 will select slots when shortcuts are enabled."
+                                               Classes="secondary" FontSize="12" />
+                                </StackPanel>
+                                <TextBlock Grid.Column="1" Text="{Binding SelectedNav, StringFormat='Section: {0}'}"
+                                           Classes="caption" VerticalAlignment="Top" />
+                            </Grid>
+
+                            <!-- Hotbar (9 bevelled slots) -->
+                            <ItemsControl ItemsSource="{Binding PinnedInstances}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel Orientation="Horizontal" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:InstanceSlotViewModel">
+                                        <Button Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).SelectSlotCommand}"
+                                                CommandParameter="{Binding}"
+                                                Padding="0" Margin="0,0,8,8" Background="Transparent" BorderThickness="0">
+                                            <Grid Width="96" Height="96">
+                                                <!-- Outer bevel (blocky/game object) -->
+                                                <Border CornerRadius="2" Background="{StaticResource BevelLightBrush}" />
+                                                <Border CornerRadius="2" Margin="2" Background="{StaticResource BevelDarkBrush}" />
+                                                <Border CornerRadius="2" Margin="2,2,4,4" Background="{StaticResource CobbleBrush}"
+                                                        BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1">
+                                                    <Grid RowDefinitions="Auto,*,Auto" Margin="8,6">
+                                                        <TextBlock Text="{Binding SlotLabel}" FontSize="11" Foreground="{StaticResource AshBrush}" />
+                                                        <TextBlock Grid.Row="1" Text="{Binding ShortName}" FontFamily="{StaticResource Font.Display}" FontSize="16"
+                                                                   HorizontalAlignment="Center" VerticalAlignment="Center" FontWeight="SemiBold" />
+                                                        <TextBlock Grid.Row="2" Text="{Binding Version}" FontSize="10" Foreground="{StaticResource AshBrush}"
+                                                                   HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                                    </Grid>
+                                                </Border>
+                                                <!-- Selection lift/outline -->
+                                                <Border CornerRadius="2" Margin="0" IsVisible="{Binding IsSelected}"
+                                                        BorderBrush="{StaticResource AmethystBrush}" BorderThickness="2" />
+                                                <Border CornerRadius="2" Margin="0,-4,0,4" IsVisible="{Binding IsSelected}"
+                                                        BorderBrush="{StaticResource AmethystBrush}" BorderThickness="2" Background="Transparent" />
+                                            </Grid>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <Grid ColumnDefinitions="2*,*" ColumnSpacing="16">
+                                <Border Background="{StaticResource PanelBackgroundBrush}" CornerRadius="12" Padding="20"
+                                        BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1">
+                                    <StackPanel Spacing="10">
+                                        <TextBlock Text="Getting started" FontSize="16" FontWeight="SemiBold" />
+                                        <TextBlock Classes="secondary" Text="Pixler is in early development. The foundation is in place and the next milestones will add real instance management, authentication, and launching." />
+                                        <TextBlock Classes="secondary" Text="• Create and manage isolated instances" />
+                                        <TextBlock Classes="secondary" Text="• Sign in with your Microsoft account" />
+                                        <TextBlock Classes="secondary" Text="• Install mods and modpacks from Modrinth and CurseForge" />
+                                        <TextBlock Classes="secondary" Text="• Customize themes, layout, and animations" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Column="1" Background="{StaticResource PanelBackgroundBrush}" CornerRadius="12" Padding="20"
+                                        BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1">
+                                    <StackPanel Spacing="10">
+                                        <TextBlock Text="Environment" FontSize="16" FontWeight="SemiBold" />
+                                        <StackPanel Spacing="2">
+                                            <TextBlock Text="Data root" Classes="caption" />
+                                            <TextBlock Text="{Binding DataRoot}" FontSize="12" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                        <StackPanel Spacing="2">
+                                            <TextBlock Text="Portable mode" Classes="caption" />
+                                            <TextBlock Text="{Binding IsPortable}" FontSize="12" />
+                                        </StackPanel>
+                                        <TextBlock Classes="caption" Margin="0,8,0,0"
+                                                   Text="Pixler Launcher is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft." />
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
                         </StackPanel>
                     </Border>
                 </StackPanel>
-            </Border>
+            </ScrollViewer>
 
-            <Border Grid.Column="1" Background="#161A22" CornerRadius="16" Padding="24" BorderBrush="#2A2F3A" BorderThickness="1">
-                <StackPanel Spacing="14">
-                    <TextBlock Text="Environment" FontSize="18" FontWeight="SemiBold" Foreground="#F4F7FB" />
-                    <StackPanel Spacing="4">
-                        <TextBlock Text="Data root" FontSize="12" Foreground="#8F9AAC" />
-                        <TextBlock Text="{Binding DataRoot}" Foreground="#DCE5F2" TextWrapping="Wrap" FontSize="12" />
-                    </StackPanel>
-                    <StackPanel Spacing="4">
-                        <TextBlock Text="Portable mode" FontSize="12" Foreground="#8F9AAC" />
-                        <TextBlock Text="{Binding IsPortable}" Foreground="#DCE5F2" FontSize="12" />
-                    </StackPanel>
-                    <Border Background="#10141B" CornerRadius="10" Padding="12" Margin="0,10,0,0">
-                        <TextBlock Text="Next milestones will add auth, version management, launching, themes, widgets, animations, plugins, and more."
-                                   Foreground="#AAB4C3"
-                                   TextWrapping="Wrap"
-                                   FontSize="12" />
-                    </Border>
-                </StackPanel>
+            <!-- Status bar -->
+            <Border Grid.Row="1" Background="{StaticResource StatusBarBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="16,10">
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Text="{Binding StatusText}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBlock Grid.Column="1" Text="v0.1.0 foundation" FontSize="12" Foreground="{StaticResource AshBrush}" />
+                </Grid>
             </Border>
         </Grid>
-
-        <!-- Status bar -->
-        <Border Grid.Row="2" Padding="20,12" Background="#12161E" BorderBrush="#2A2F3A" BorderThickness="0,1,0,0">
-            <Grid ColumnDefinitions="*,Auto">
-                <TextBlock Text="{Binding StatusText}" Foreground="#9AA5B5" FontSize="12" />
-                <TextBlock Grid.Column="1" Text="v0.1.0 foundation" Foreground="#6F7C90" FontSize="12" />
-            </Grid>
-        </Border>
     </Grid>
 </Window>

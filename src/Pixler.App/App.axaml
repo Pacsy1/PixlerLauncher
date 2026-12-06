@@ -9,10 +9,18 @@
         <local:ViewLocator />
     </Application.DataTemplates>
 
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="avares://Pixler.App/Styles/Tokens/Colors.axaml" />
+                <ResourceInclude Source="avares://Pixler.App/Styles/Tokens/Metrics.axaml" />
+                <ResourceInclude Source="avares://Pixler.App/Styles/Tokens/Typography.axaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+
     <Application.Styles>
         <Fluent2Theme />
-        <Style Selector="TextBlock">
-            <Setter Property="FontFamily" Value="Inter, Segoe UI, Noto Sans, sans-serif" />
-        </Style>
+        <StyleInclude Source="avares://Pixler.App/Styles/Controls.axaml" />
     </Application.Styles>
 </Application>

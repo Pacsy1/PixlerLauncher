@@ -136,6 +136,10 @@ build/                  Packaging scripts (upcoming)
 14. i18n, then the auto-updater.
 15. Packaging for all targets, CI, docs, and polish.
 
+## Disclaimer
+
+Pixler Launcher is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

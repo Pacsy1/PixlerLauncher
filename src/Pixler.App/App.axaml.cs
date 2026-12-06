@@ -5,6 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Pixler.App.Services;
 using Pixler.App.ViewModels;
 using Pixler.App.Views;
+using Pixler.Core.Config;
 using Pixler.Core.Services;
 using Serilog;
 
@@ -29,6 +30,21 @@ public partial class App : Application
         var paths = Services.GetRequiredService<IAppPaths>();
         paths.EnsureCreated();
         Log.Information("Data root: {DataRoot} (portable={IsPortable})", paths.DataRoot, paths.IsPortable);
+
+        // Load config (creates default config on first run).
+        var configService = Services.GetRequiredService<IConfigService>();
+        try
+        {
+            configService.LoadAsync().GetAwaiter().GetResult();
+            Log.Information("Configuration loaded (theme={Theme}, animations={Preset})",
+                configService.Current.Ui.Theme,
+                configService.Current.Animations.Preset);
+        }
+        catch (Exception ex)
+        {
+            // Never crash on config load; fall back to defaults.
+            Log.Warning(ex, "Failed to load config; using defaults");
+        }
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
@@ -59,6 +75,7 @@ public partial class App : Application
 
         // Core services
         services.AddSingleton<IAppPaths, AppPaths>();
+        services.AddSingleton<IConfigService, ConfigService>();
 
         // App services
         services.AddSingleton<BrandingService>();

@@ -1,0 +1,36 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="using:System">
+  <!-- Spacing tokens (4px base grid) -->
+  <sys:Double x:Key="Space.1">4</sys:Double>
+  <sys:Double x:Key="Space.2">8</sys:Double>
+  <sys:Double x:Key="Space.3">12</sys:Double>
+  <sys:Double x:Key="Space.4">16</sys:Double>
+  <sys:Double x:Key="Space.5">24</sys:Double>
+  <sys:Double x:Key="Space.6">32</sys:Double>
+  <sys:Double x:Key="Space.7">48</sys:Double>
+
+  <Thickness x:Key="Thickness.1">4</Thickness>
+  <Thickness x:Key="Thickness.2">8</Thickness>
+  <Thickness x:Key="Thickness.3">12</Thickness>
+  <Thickness x:Key="Thickness.4">16</Thickness>
+  <Thickness x:Key="Thickness.5">24</Thickness>
+  <Thickness x:Key="Thickness.6">32</Thickness>
+
+  <!-- Radii -->
+  <CornerRadius x:Key="Radius.Game">2</CornerRadius>
+  <CornerRadius x:Key="Radius.Input">8</CornerRadius>
+  <CornerRadius x:Key="Radius.Panel">12</CornerRadius>
+  <CornerRadius x:Key="Radius.Pill">999</CornerRadius>
+
+  <!-- Layout -->
+  <sys:Double x:Key="NavRailWidth">72</sys:Double>
+  <sys:Double x:Key="NavRailExpandedWidth">240</sys:Double>
+  <sys:Double x:Key="ContentMaxWidth">1200</sys:Double>
+
+  <!-- Motion tokens -->
+  <sys:TimeSpan x:Key="Motion.Fast">0:0:0.09</sys:TimeSpan>
+  <sys:TimeSpan x:Key="Motion.Base">0:0:0.16</sys:TimeSpan>
+  <sys:TimeSpan x:Key="Motion.Slow">0:0:0.24</sys:TimeSpan>
+  <sys:TimeSpan x:Key="Motion.Page">0:0:0.16</sys:TimeSpan>
+</ResourceDictionary>
