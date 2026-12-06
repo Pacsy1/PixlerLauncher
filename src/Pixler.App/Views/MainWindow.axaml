@@ -84,8 +84,14 @@
             </Border>
 
             <!-- Main content island -->
-            <Border Grid.Column="1" Grid.Row="0" Background="{DynamicResource Surface1Brush}" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1"
+            <Border Grid.Column="1" Grid.Row="0" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1"
                     CornerRadius="{DynamicResource Radius.Island}" ClipToBounds="True" BoxShadow="0 8 28 0 #22000000">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                        <GradientStop Color="#29FFFFFF" Offset="0" />
+                        <GradientStop Color="#0FFFFFFF" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
                 <Grid RowDefinitions="Auto,*">
                     <!-- Top bar -->
                     <Border Grid.Row="0" Padding="20,14" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="0,0,0,1">
@@ -129,8 +135,14 @@
             </Border>
 
             <!-- Bottom dock -->
-            <Border Grid.Column="1" Grid.Row="1" HorizontalAlignment="Center" Background="{DynamicResource Surface1Brush}" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1"
+            <Border Grid.Column="1" Grid.Row="1" HorizontalAlignment="Center" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1"
                     CornerRadius="{DynamicResource Radius.Pill}" Padding="10,8" BoxShadow="0 12 36 0 #30000000">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                        <GradientStop Color="#29FFFFFF" Offset="0" />
+                        <GradientStop Color="#0FFFFFFF" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
                 <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                     <ItemsControl ItemsSource="{Binding Instances}">
                         <ItemsControl.ItemsPanel>
@@ -304,7 +316,7 @@
 
                     <Border IsVisible="{Binding IsOnboardingStepTwo}" Background="{DynamicResource Surface2Brush}" CornerRadius="14" Padding="16">
                         <StackPanel Spacing="8">
-                            <TextBlock Text="Pixler never creates instances for you." FontWeight="SemiBold" />
+                            <TextBlock Text="Your worlds stay yours." FontWeight="SemiBold" />
                             <TextBlock Classes="secondary" Text="Add your Microsoft account and create your first instance whenever you are ready. You can always do both later from the sidebar." TextWrapping="Wrap" />
                         </StackPanel>
                     </Border>

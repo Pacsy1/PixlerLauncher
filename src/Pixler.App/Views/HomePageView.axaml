@@ -89,7 +89,7 @@
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
                     <StackPanel Spacing="4">
                         <TextBlock Text="No instances yet" FontSize="18" FontWeight="SemiBold" />
-                        <TextBlock Classes="secondary" Text="Pixler never creates instances for you. Create your first world when you are ready." TextWrapping="Wrap" />
+                        <TextBlock Classes="secondary" Text="Your worlds stay yours. Create your first world when you are ready." TextWrapping="Wrap" />
                     </StackPanel>
                     <Button Grid.Column="1" Classes="primary" Command="{Binding CreateInstanceCommand}" VerticalAlignment="Center">
                         <StackPanel Orientation="Horizontal" Spacing="8">

@@ -304,7 +304,7 @@ public partial class MainWindowViewModel : ViewModelBase, IShell
     {
         0 => "A calm, fast Minecraft launcher. Everything lives in floating islands — no crowded menus, no noise.",
         1 => "Pick a theme and accent. You can change these anytime in Settings, and each instance can carry its own accent.",
-        _ => "Pixler never creates instances for you. Add your Microsoft account and create your first instance when you are ready.",
+        _ => "Your worlds stay yours. Add your Microsoft account and create your first instance whenever you are ready.",
     };
 
     public bool HasOverlay => IsCommandPaletteVisible || IsCreateInstanceVisible || IsConfirmVisible || IsOnboardingVisible;
