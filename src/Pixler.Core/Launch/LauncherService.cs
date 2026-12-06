@@ -620,7 +620,7 @@ public sealed class LauncherService : ILauncherService
         };
     }
 
-    private List<string> BuildJvmArguments(VersionDetail version, VersionDetail baseVersion, Dictionary<string, string> replacements, JavaConfig javaConfig, string nativesDirectory, string classpath)
+    private static List<string> BuildJvmArguments(VersionDetail version, VersionDetail baseVersion, Dictionary<string, string> replacements, JavaConfig javaConfig, string nativesDirectory, string classpath)
     {
         var args = new List<string>
         {

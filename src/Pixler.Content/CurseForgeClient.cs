@@ -34,7 +34,7 @@ public sealed class CurseForgeClient : IContentClient
             "gameId=432",
             "searchFilter=" + Uri.EscapeDataString(query.Text ?? string.Empty),
             "classId=" + ContentMapping.CurseForgeClassId(query.Kind),
-            "sortField=2",
+            "sortField=" + MapSortField(query.Sort),
             "sortOrder=desc",
             "pageSize=" + Math.Clamp(query.Limit, 1, 50),
             "index=" + Math.Max(0, query.Offset),
@@ -190,6 +190,14 @@ public sealed class CurseForgeClient : IContentClient
             : null;
     }
 
+    private static int MapSortField(string? sort) => sort?.ToLowerInvariant() switch
+    {
+        "downloads" => 6,
+        "newest" => 11,
+        "updated" => 3,
+        _ => 2,
+    };
+
     private string GetKey()
     {
         var key = _config.Current.Network.CurseForgeApiKey;
@@ -242,7 +250,7 @@ public sealed class CurseForgeClient : IContentClient
         return ContentMapping.StringOrNull(logo, "thumbnailUrl") ?? ContentMapping.StringOrNull(logo, "url");
     }
 
-    private static IReadOnlyList<string> LoaderNames(IReadOnlyList<string> gameVersions)
+    private static List<string> LoaderNames(IReadOnlyList<string> gameVersions)
     {
         var loaders = new List<string>();
         foreach (var value in gameVersions)

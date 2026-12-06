@@ -1,12 +1,20 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using Avalonia.Threading;
 using Microsoft.Extensions.DependencyInjection;
 using Pixler.App.Services;
 using Pixler.App.ViewModels;
 using Pixler.App.Views;
+using Pixler.Auth;
+using Pixler.Content;
 using Pixler.Core.Config;
+using Pixler.Core.Game;
+using Pixler.Core.Java;
+using Pixler.Core.Launch;
+using Pixler.Core.Servers;
 using Pixler.Core.Services;
+using Pixler.Core.Skins;
 using Serilog;
 
 namespace Pixler.App;
@@ -54,6 +62,28 @@ public partial class App : Application
                 DataContext = mainVm,
             };
 
+            // Run initialization on the UI dispatcher once the window exists so awaits resume
+            // on the UI thread instead of deadlocking startup.
+            Dispatcher.UIThread.Post(async () =>
+            {
+                try
+                {
+                    await mainVm.InitializeAsync();
+
+                    // Development/testing hook: jump straight to a page.
+                    var startPage = Environment.GetEnvironmentVariable("PIXLER_START_PAGE");
+                    if (!string.IsNullOrWhiteSpace(startPage))
+                    {
+                        mainVm.Navigate(startPage);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Log.Error(ex, "Failed to initialize the main window");
+                    mainVm.StatusText = $"Startup problem: {ex.Message}";
+                }
+            });
+
             desktop.Exit += (_, _) =>
             {
                 Log.Information("Pixler Launcher exiting");
@@ -73,15 +103,39 @@ public partial class App : Application
         services.AddLogging(builder => builder.AddSerilog(Log.Logger, dispose: false));
         services.AddSingleton(Log.Logger);
 
+        // Shared HTTP client. Long timeout because modpack and Java downloads can be large.
+        services.AddSingleton(_ => new HttpClient
+        {
+            Timeout = TimeSpan.FromMinutes(10),
+        });
+
         // Core services
         services.AddSingleton<IAppPaths, AppPaths>();
         services.AddSingleton<IConfigService, ConfigService>();
         services.AddSingleton<Pixler.Core.Instances.IInstanceStore, Pixler.Core.Instances.InstanceStore>();
+        services.AddSingleton<IVersionService, VersionService>();
+        services.AddSingleton<IJavaService, JavaService>();
+        services.AddSingleton<ILauncherService, LauncherService>();
+        services.AddSingleton<IServerStore, ServerStore>();
+        services.AddSingleton<IServerPingService, ServerPingService>();
+        services.AddSingleton<ISkinService, SkinService>();
+
+        // Accounts and authentication
+        services.AddSingleton<IAccountStore, AccountStore>();
+        services.AddSingleton<IMicrosoftAuthService, MicrosoftAuthService>();
+        services.AddSingleton<IAccountManager, AccountManager>();
+
+        // Content
+        services.AddSingleton<ModrinthClient>();
+        services.AddSingleton<CurseForgeClient>();
+        services.AddSingleton<IContentInstaller, ContentInstaller>();
 
         // App services
         services.AddSingleton<BrandingService>();
+        services.AddSingleton<IThemeService, ThemeService>();
+        services.AddSingleton<IShellService, ShellService>();
 
-        // ViewModels
-        services.AddTransient<MainWindowViewModel>();
+        // Shell view model (creates page view models itself)
+        services.AddSingleton<MainWindowViewModel>();
     }
 }

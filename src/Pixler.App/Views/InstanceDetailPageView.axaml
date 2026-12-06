@@ -1,0 +1,165 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Pixler.App.Views.InstanceDetailPageView"
+             x:CompileBindings="False">
+
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="24" Spacing="16" MaxWidth="1180">
+
+            <!-- Header -->
+            <Border CornerRadius="24" ClipToBounds="True" MinHeight="190" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1">
+                <Grid>
+                    <Border Background="{Binding ArtPreviewBrush}" />
+                    <Border>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                                <GradientStop Color="#14000000" Offset="0" />
+                                <GradientStop Color="#A00B0D14" Offset="1" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    <Grid Margin="24" RowDefinitions="Auto,*,Auto">
+                        <Button Classes="ghost" HorizontalAlignment="Left" Command="{Binding BackCommand}" Content="Back to library" />
+                        <StackPanel Grid.Row="1" Spacing="4" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding TitleText}" FontFamily="{DynamicResource Font.Display}" FontSize="40" FontWeight="ExtraBold" LetterSpacing="-1" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding Subtitle}" Classes="secondary" FontSize="14" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
+                            <Button Classes="play" Command="{Binding PlayCommand}" IsEnabled="{Binding !IsRunningThis}">
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <PathIcon Data="{DynamicResource Icon.Play}" Width="16" Height="16" Foreground="{DynamicResource TextOnAccentBrush}" />
+                                    <TextBlock Text="Play" Foreground="{DynamicResource TextOnAccentBrush}" FontWeight="Bold" />
+                                </StackPanel>
+                            </Button>
+                            <Button Command="{Binding OpenFolderCommand}" Content="Open folder" />
+                            <Button Classes="danger" Command="{Binding DeleteCommand}" Content="Delete instance" />
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- Editor -->
+            <Grid ColumnDefinitions="2*,*" ColumnSpacing="16">
+                <Border Background="{DynamicResource Surface1Brush}" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1" CornerRadius="18" Padding="20">
+                    <StackPanel Spacing="14">
+                        <TextBlock Text="Instance settings" FontSize="18" FontWeight="SemiBold" />
+
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Name" Classes="caption" />
+                            <TextBox Text="{Binding InstanceName}" PlaceholderText="Instance name" />
+                        </StackPanel>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="Minecraft version" Classes="caption" />
+                                <ComboBox ItemsSource="{Binding AvailableVersions}" SelectedItem="{Binding SelectedVersion}" HorizontalAlignment="Stretch" MinHeight="40" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Spacing="6">
+                                <TextBlock Text="Loader" Classes="caption" />
+                                <ComboBox ItemsSource="{Binding Loaders}" SelectedItem="{Binding SelectedLoader}" HorizontalAlignment="Stretch" MinHeight="40" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="Loader version (optional)" Classes="caption" />
+                                <TextBox Text="{Binding LoaderVersion}" PlaceholderText="latest" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Spacing="6">
+                                <TextBlock Text="Art preset" Classes="caption" />
+                                <ComboBox ItemsSource="{Binding ArtPresets}" SelectedItem="{Binding SelectedArtPreset}" HorizontalAlignment="Stretch" MinHeight="40">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                                <Border Width="14" Height="14" CornerRadius="4" Background="{Binding Accent}" />
+                                                <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="Accent (hex)" Classes="caption" />
+                                <TextBox Text="{Binding AccentHex}" PlaceholderText="#7C6CFF" FontFamily="{DynamicResource Font.Mono}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Spacing="6">
+                                <TextBlock Text="Java path (optional)" Classes="caption" />
+                                <TextBox Text="{Binding JavaPath}" PlaceholderText="Auto" FontFamily="{DynamicResource Font.Mono}" FontSize="11" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="Minimum memory (MB)" Classes="caption" />
+                                <NumericUpDown Value="{Binding MinMemoryMb}" Minimum="256" Maximum="65536" Increment="256" FormatString="0" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Spacing="6">
+                                <TextBlock Text="Maximum memory (MB)" Classes="caption" />
+                                <NumericUpDown Value="{Binding MaxMemoryMb}" Minimum="256" Maximum="65536" Increment="512" FormatString="0" />
+                            </StackPanel>
+                        </Grid>
+
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="JVM arguments" Classes="caption" />
+                            <TextBox Text="{Binding JvmArgs}" PlaceholderText="-XX:+UseG1GC ..." FontFamily="{DynamicResource Font.Mono}" FontSize="11" AcceptsReturn="True" MinHeight="64" TextWrapping="Wrap" />
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <Button Command="{Binding AddJvmPresetCommand}" CommandParameter="performance" Content="Performance flags" />
+                                <Button Command="{Binding AddJvmPresetCommand}" CommandParameter="aikar" Content="Aikar flags" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Notes" Classes="caption" />
+                            <TextBox Text="{Binding Notes}" PlaceholderText="Anything you want to remember" AcceptsReturn="True" MinHeight="64" TextWrapping="Wrap" />
+                        </StackPanel>
+
+                        <ToggleSwitch IsChecked="{Binding IsPinned}" Content="Pin this instance to the dock" />
+
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <Button Classes="primary" Command="{Binding SaveCommand}" Content="Save changes" />
+                            <TextBlock Text="{Binding VersionStatus}" Classes="caption" VerticalAlignment="Center" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Grid.Column="1" Spacing="16">
+                    <Border Background="{DynamicResource Surface1Brush}" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1" CornerRadius="18" Padding="20">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="Location" FontSize="16" FontWeight="SemiBold" />
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Game directory" Classes="caption" />
+                                <TextBlock Text="{Binding GameDirectory}" FontFamily="{DynamicResource Font.Mono}" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            </StackPanel>
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="Instance id" Classes="caption" />
+                                <TextBlock Text="{Binding InstanceId}" FontFamily="{DynamicResource Font.Mono}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" />
+                            </StackPanel>
+                            <Button Command="{Binding OpenFolderCommand}" Content="Open game folder" HorizontalAlignment="Left" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="{DynamicResource Surface1Brush}" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1" CornerRadius="18" Padding="20">
+                        <StackPanel Spacing="12">
+                            <TextBlock Text="Java" FontSize="16" FontWeight="SemiBold" />
+                            <TextBlock Text="Find installed runtimes and pick one for this instance." Classes="caption" TextWrapping="Wrap" />
+                            <Button Command="{Binding DetectJavaCommand}" Content="Detect Java" IsEnabled="{Binding !IsDetectingJava}" HorizontalAlignment="Left" />
+                            <TextBlock Text="{Binding JavaStatus}" Classes="caption" TextWrapping="Wrap" />
+                            <ItemsControl ItemsSource="{Binding DetectedJava}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{DynamicResource Surface2Brush}" CornerRadius="8" Padding="8,5" Margin="0,0,0,5">
+                                            <TextBlock Text="{Binding}" FontFamily="{DynamicResource Font.Mono}" FontSize="10" TextTrimming="CharacterEllipsis" />
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

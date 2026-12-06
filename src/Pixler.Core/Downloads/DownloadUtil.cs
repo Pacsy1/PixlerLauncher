@@ -1,4 +1,5 @@
 using System.Security.Cryptography;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Pixler.Core.Downloads;
 
@@ -85,6 +86,7 @@ public static class DownloadUtil
         }
     }
 
+    [SuppressMessage("Design", "CA5350", Justification = "Mojang publishes version manifest artifact hashes using SHA-1; verification must use the same algorithm.")]
     public static async Task<bool> VerifySha1Async(string path, string expected, CancellationToken cancellationToken = default)
     {
         await using var stream = File.OpenRead(path);

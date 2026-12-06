@@ -43,6 +43,11 @@ public sealed class ContentInstaller : IContentInstaller
         try
         {
             var url = await ResolveUrlAsync(version, cancellationToken).ConfigureAwait(false);
+            if (url is null)
+            {
+                return null;
+            }
+
             await DownloadUtil.DownloadFileAsync(_http, url, temp, version.Sha1, null, cancellationToken).ConfigureAwait(false);
             return ReadPackInfo(temp);
         }

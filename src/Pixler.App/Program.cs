@@ -29,6 +29,7 @@ internal sealed class Program
         try
         {
             Log.Information("Starting Pixler Launcher");
+            Avalonia.Logging.Logger.Sink = new AvaloniaLogSink();
             BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
             return 0;
         }

@@ -1,0 +1,147 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Pixler.App.Views.LibraryPageView"
+             x:CompileBindings="False">
+
+    <Grid RowDefinitions="Auto,*" Margin="24" RowSpacing="16">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                <TextBox Width="300" Text="{Binding SearchQuery}" PlaceholderText="Search instances, versions, loaders..." MinHeight="42" />
+                <Button Classes="ghost" Command="{Binding ClearSearchCommand}" Content="Clear" IsVisible="{Binding SearchQuery, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                <TextBlock Text="{Binding FilterText}" Classes="caption" VerticalAlignment="Center" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <Button Command="{Binding ToggleViewCommand}" ToolTip.Tip="Toggle grid and list" Content="Grid / list" />
+                <Button Command="{Binding ReloadListCommand}" ToolTip.Tip="Refresh">
+                    <PathIcon Data="{DynamicResource Icon.Settings2}" Width="16" Height="16" />
+                </Button>
+                <Button Classes="primary" Command="{Binding CreateInstanceCommand}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <PathIcon Data="{DynamicResource Icon.Plus}" Width="14" Height="14" Foreground="{DynamicResource TextOnAccentBrush}" />
+                        <TextBlock Text="New instance" Foreground="{DynamicResource TextOnAccentBrush}" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- Empty state -->
+        <Border Grid.Row="1" IsVisible="{Binding IsLibraryEmpty}" Background="{DynamicResource Surface2Brush}" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1"
+                CornerRadius="18" Padding="28" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <StackPanel Spacing="10" MaxWidth="520">
+                <TextBlock Text="Your library is empty" FontSize="22" FontWeight="Bold" />
+                <TextBlock Classes="secondary" Text="Instances are isolated worlds with their own version, loader, mods, and settings. Create one to begin." TextWrapping="Wrap" />
+                <Button Classes="primary" HorizontalAlignment="Left" Command="{Binding CreateInstanceCommand}" Content="Create your first instance" />
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Row="1" IsVisible="{Binding !IsLibraryEmpty}">
+            <!-- Grid mode -->
+            <ScrollViewer IsVisible="{Binding IsGridView}" HorizontalScrollBarVisibility="Disabled">
+                <ItemsControl ItemsSource="{Binding Filtered}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal" ItemWidth="270" ItemHeight="264" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Width="254" Spacing="8" Margin="0,0,4,8">
+                                <Button Padding="0" Background="Transparent" BorderThickness="0" Command="{Binding $parent[UserControl].DataContext.SelectInstanceCommand}" CommandParameter="{Binding}" HorizontalContentAlignment="Stretch">
+                                    <Border Height="164" CornerRadius="18" ClipToBounds="True" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1">
+                                        <Grid>
+                                            <Border Background="{Binding ArtBrush}" />
+                                            <Border>
+                                                <Border.Background>
+                                                    <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+                                                        <GradientStop Color="#0F000000" Offset="0" />
+                                                        <GradientStop Color="#B80B0D14" Offset="1" />
+                                                    </LinearGradientBrush>
+                                                </Border.Background>
+                                            </Border>
+                                            <Border BorderBrush="{DynamicResource AccentBrush}" BorderThickness="2" CornerRadius="18" IsVisible="{Binding IsSelected}" />
+                                            <Grid Margin="14" RowDefinitions="Auto,*,Auto">
+                                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                                    <Border Background="{DynamicResource HeroBadgeBrush}" CornerRadius="999" Padding="9,4">
+                                                        <TextBlock Text="{Binding Loader}" Classes="caption" />
+                                                    </Border>
+                                                    <Border Background="{DynamicResource HeroBadgeBrush}" CornerRadius="999" Padding="9,4" IsVisible="{Binding IsPinned}">
+                                                        <TextBlock Text="Pinned" Classes="caption" />
+                                                    </Border>
+                                                </StackPanel>
+                                                <StackPanel Grid.Row="2" Spacing="3">
+                                                    <TextBlock Text="{Binding Name}" FontFamily="{DynamicResource Font.Display}" FontSize="22" FontWeight="ExtraBold" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Text="{Binding LoaderLine}" Classes="caption" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Text="{Binding PlayTimeText}" Classes="caption" TextTrimming="CharacterEllipsis" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </Grid>
+                                    </Border>
+                                </Button>
+
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                                    <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                        <Button Classes="ghost" Width="34" Height="34" Padding="6" Command="{Binding $parent[UserControl].DataContext.OpenInstanceCommand}" CommandParameter="{Binding}" ToolTip.Tip="Instance settings">
+                                            <PathIcon Data="{DynamicResource Icon.Settings2}" Width="16" Height="16" />
+                                        </Button>
+                                        <Button Classes="ghost" Width="34" Height="34" Padding="6" Command="{Binding $parent[UserControl].DataContext.TogglePinCommand}" CommandParameter="{Binding}" ToolTip.Tip="Pin">
+                                            <PathIcon Data="{DynamicResource Icon.Library}" Width="16" Height="16" />
+                                        </Button>
+                                        <Button Classes="ghost" Width="34" Height="34" Padding="6" Command="{Binding $parent[UserControl].DataContext.OpenFolderCommand}" CommandParameter="{Binding}" ToolTip.Tip="Open folder">
+                                            <PathIcon Data="{DynamicResource Icon.FolderPlus}" Width="16" Height="16" />
+                                        </Button>
+                                        <Button Classes="ghost" Width="34" Height="34" Padding="6" Command="{Binding $parent[UserControl].DataContext.DuplicateInstanceCommand}" CommandParameter="{Binding}" ToolTip.Tip="Duplicate">
+                                            <PathIcon Data="{DynamicResource Icon.Package}" Width="16" Height="16" />
+                                        </Button>
+                                        <Button Classes="ghost" Width="34" Height="34" Padding="6" Command="{Binding $parent[UserControl].DataContext.DeleteInstanceCommand}" CommandParameter="{Binding}" ToolTip.Tip="Delete">
+                                            <PathIcon Data="{DynamicResource Icon.Trash2}" Width="16" Height="16" Foreground="{DynamicResource DangerBrush}" />
+                                        </Button>
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Classes="primary" Width="40" Height="34" Padding="8" Command="{Binding $parent[UserControl].DataContext.PlayInstanceCommand}" CommandParameter="{Binding}" ToolTip.Tip="Play">
+                                        <PathIcon Data="{DynamicResource Icon.Play}" Width="14" Height="14" Foreground="{DynamicResource TextOnAccentBrush}" />
+                                    </Button>
+                                </Grid>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <!-- List mode -->
+            <ScrollViewer IsVisible="{Binding IsListMode}" HorizontalScrollBarVisibility="Disabled">
+                <ItemsControl ItemsSource="{Binding Filtered}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="{DynamicResource Surface2Brush}" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1" CornerRadius="14"
+                                    Padding="10" Margin="0,0,0,8">
+                                <Grid ColumnDefinitions="56,*,Auto" ColumnSpacing="14">
+                                    <Border Width="56" Height="56" CornerRadius="12" ClipToBounds="True" Background="{Binding ArtBrush}">
+                                        <Border BorderBrush="{DynamicResource AccentBrush}" BorderThickness="2" CornerRadius="12" IsVisible="{Binding IsSelected}" />
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding LoaderLine}" Classes="caption" />
+                                        <TextBlock Text="{Binding PlayTimeText}" Classes="caption" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                        <Button Classes="ghost" Width="34" Height="34" Padding="6" Command="{Binding $parent[UserControl].DataContext.OpenInstanceCommand}" CommandParameter="{Binding}" ToolTip.Tip="Instance settings">
+                                            <PathIcon Data="{DynamicResource Icon.Settings2}" Width="16" Height="16" />
+                                        </Button>
+                                        <Button Classes="ghost" Width="34" Height="34" Padding="6" Command="{Binding $parent[UserControl].DataContext.OpenFolderCommand}" CommandParameter="{Binding}" ToolTip.Tip="Open folder">
+                                            <PathIcon Data="{DynamicResource Icon.FolderPlus}" Width="16" Height="16" />
+                                        </Button>
+                                        <Button Classes="ghost" Width="34" Height="34" Padding="6" Command="{Binding $parent[UserControl].DataContext.DeleteInstanceCommand}" CommandParameter="{Binding}" ToolTip.Tip="Delete">
+                                            <PathIcon Data="{DynamicResource Icon.Trash2}" Width="16" Height="16" Foreground="{DynamicResource DangerBrush}" />
+                                        </Button>
+                                        <Button Classes="primary" Width="38" Height="34" Padding="8" Command="{Binding $parent[UserControl].DataContext.PlayInstanceCommand}" CommandParameter="{Binding}" ToolTip.Tip="Play">
+                                            <PathIcon Data="{DynamicResource Icon.Play}" Width="14" Height="14" Foreground="{DynamicResource TextOnAccentBrush}" />
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>

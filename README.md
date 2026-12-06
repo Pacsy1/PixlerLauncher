@@ -2,40 +2,29 @@
 
 Pixler Launcher is a customizable, animated, cross-platform Minecraft: Java Edition launcher built with C#/.NET and Avalonia UI.
 
-> **Status:** early development (Milestone 1 foundation). The project is being built incrementally and each milestone is committed separately.
+> **Status:** early development. The project is being built incrementally and each milestone is committed separately.
 
-## Highlights (planned)
+## Highlights
 
-- Microsoft account authentication (device code / browser flow) with secure token storage
-- Vanilla + modded instances (Fabric, Quilt, Forge, NeoForge)
-- Modrinth & CurseForge browser with modpack import/export (`.mrpack`, CurseForge zips)
-- Deep customization: themes, widget-based rearrangeable home layout, plugins (C#)
-- Smooth, configurable animations with accessibility/reduced-motion support
-- Java management (auto-download or use system Java)
-- Skin viewer/changer, server list with quick-join, Discord Rich Presence
-- Multi-language UI and auto-updater
+- **Done:** foundation, design system ("Dusk glass"), shell, instances, Microsoft auth, content browsing, launch pipeline, Java management, theming, skins, servers, settings.
+- **Planned:** widget-based rearrangeable home layout, plugins (C#), Discord Rich Presence, multi-language UI, auto-updater, full packaging/CI.
 
-## Current milestone (1): Foundation
+## Current implementation state
 
-Implemented in this commit:
+Implemented so far (commit-by-commit milestones):
 
-- Solution skeleton with clean layering:
-  - `Pixler.Core` – game/domain logic (no UI dependency)
-  - `Pixler.Auth` – Microsoft/Xbox/Minecraft authentication (scaffold)
-  - `Pixler.Content` – Modrinth/CurseForge/modpacks (scaffold)
-  - `Pixler.Plugins.Abstractions` – plugin SDK contracts (scaffold)
-  - `Pixler.Plugins` – plugin host (scaffold)
-  - `Pixler.App` – Avalonia UI (MVVM)
-  - `Pixler.Tests` – xUnit tests
-- Avalonia desktop app shell (MVVM via CommunityToolkit.Mvvm)
-- Dependency injection via `Microsoft.Extensions.DependencyInjection`
-- Structured logging via Serilog (console + rolling file logs)
-- OS-correct data paths with **portable mode** support
-- Runtime logo loading from `assets/logo.png` (with safe embedded fallback)
+- Solution skeleton with clean layering: `Pixler.Core`, `Pixler.Auth`, `Pixler.Content`, `Pixler.Plugins.*`, `Pixler.App`, `Pixler.Tests`.
+- Avalonia app shell (MVVM via CommunityToolkit.Mvvm) with floating island rail, bottom instance dock, top bar, command palette (Ctrl+K), toasts, onboarding, dynamic theming.
+- Runtime logo loading from `assets/logo.png` (with safe embedded fallback).
+- OS-correct data paths with portable mode support.
+- Structured logging via Serilog (console + rolling file logs).
+- Microsoft account authentication: device code flow, token persistence, offline profiles, active-account switching.
+- Content: Modrinth + CurseForge search, version selection, install into instances (`.mrpack` / zip mod installs).
+- Launch pipeline: version manifest, library/native downloads, JVM argument build, Java auto-download, vanilla/Fabric/Quilt launching (Forge/NeoForge rejected with a clear message).
 
 ## Requirements
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/) (latest LTS/preview available in this environment; the project targets `net10.0` and will be pinned to the latest .NET LTS for releases)
+- [.NET 10 SDK](https://dotnet.microsoft.com/)
 - Linux or Windows desktop environment for running the UI
 
 ## Build & run
@@ -50,6 +39,40 @@ dotnet run --project src/Pixler.App/Pixler.App.csproj
 # run tests
 dotnet test PixlerLauncher.slnx -c Debug
 ```
+
+## Microsoft authentication setup
+
+Pixler uses the OAuth2 device code flow against the Microsoft identity platform.
+
+1. Register an application in the [Azure portal](https://portal.azure.com/) → **App registrations** → **New registration**.
+2. Choose the **Device code flow** (or "Mobile and desktop applications" platform) and add a redirect/redirect URI such as `http://localhost` if required by your registration type.
+3. Copy the **Application (client) ID**.
+4. Provide it to Pixler either:
+   - through the Accounts screen in the app (validated as a GUID), or
+   - via the `PIXLER_MS_CLIENT_ID` environment variable, or
+   - in the config file under `auth.microsoftClientId`.
+
+Without a client ID the app shows the device-code screen only after one is configured; offline profiles can be used immediately.
+
+## CurseForge API key setup
+
+Pixler talks to CurseForge's API for the CurseForge source. A free API key is required:
+
+1. Create a key on the [CurseForge developer portal](https://www.curseforge.com/developers).
+2. Set it in the Pixler config file under `network.curseForgeApiKey`, or add it from the **Discover** screen when CurseForge search is used.
+
+Modrinth needs no key.
+
+## Content sources & supported loaders
+
+- **Modrinth** – default content source, no API key required.
+- **CurseForge** – requires a user-supplied API key; search shows a setup prompt when missing.
+- **Modpacks** – imported via Modrinth `.mrpack` or CurseForge zip; install progress is reported.
+
+Launch support:
+
+- Vanilla, Fabric, Quilt (Fabric-family loaders).
+- Forge / NeoForge: intentionally unsupported at runtime; Pixler reports a clear error instead of launching unmodified.
 
 ## Data locations & portable mode
 
@@ -85,12 +108,15 @@ assets/logo.png
 
 The repository includes a default `assets/logo.png` used for development.
 
-## Configuration (upcoming milestones)
+## Configuration
 
-These will be configurable via config file / environment variables:
+Runtime settings live in the OS-correct config file (`config.json`) and can be overridden with environment variables:
 
-- **Microsoft OAuth Client ID** (for authentication). You will need to register an Azure application (Device Code / Mobile & desktop flow) and supply the Client ID. Instructions will be added in the Auth milestone.
-- **CurseForge API key** (for CurseForge content). Instructions will be added in the Content milestone.
+- `PIXLER_MS_CLIENT_ID` – Microsoft OAuth client ID.
+- `PIXLER_PORTABLE` – portable mode flag.
+- `PIXLER_START_PAGE` – page to open after startup (used for development/testing).
+
+See `src/Pixler.Core/Config` for the full settings model.
 
 No secrets are committed to the repository.
 
@@ -107,7 +133,7 @@ src/
   Pixler.App/           Avalonia UI app
 tests/
   Pixler.Tests/         Unit tests
-docs/                   Documentation (growing)
+docs/                   Documentation (design-plan, architecture)
 build/                  Packaging scripts (upcoming)
 ```
 
@@ -120,21 +146,21 @@ build/                  Packaging scripts (upcoming)
 
 ## Roadmap (milestones)
 
-1. Repo init, solution skeleton, Avalonia window loading `assets/logo.png`, DI, logging. ✅ (this commit)
-2. Paths/data storage, config system, portable mode.
-3. Microsoft authentication and secure token storage.
-4. Version manifest, download engine, vanilla launching.
-5. Instances and per-instance settings, console viewer.
-6. Java management (auto and system).
-7. Fabric, Quilt, Forge, and NeoForge support.
-8. Theming engine and built-in themes.
-9. Widget-based layout system.
-10. Animation system.
-11. Plugin system, SDK, and sample plugin.
-12. Modrinth and CurseForge browser, modpack import/export.
-13. Skin viewer/changer, server list and quick-join, Discord RPC.
-14. i18n, then the auto-updater.
-15. Packaging for all targets, CI, docs, and polish.
+1. Repo init, solution skeleton, Avalonia window loading `assets/logo.png`, DI, logging. ✅
+2. Paths/data storage, config system, portable mode. ✅
+3. Microsoft authentication and secure token storage. ✅
+4. Version manifest, download engine, vanilla launching. ✅
+5. Instances and per-instance settings, console viewer. ✅ (launch + instance management in shell)
+6. Java management (auto and system). ✅
+7. Fabric, Quilt, Forge, and NeoForge support. ⚠️ (Vanilla/Fabric/Quilt shipped; Forge/NeoForge rejected at runtime)
+8. Theming engine and built-in themes. ✅
+9. Widget-based layout system. ⬜
+10. Animation system. ✅ (basic presets)
+11. Plugin system, SDK, and sample plugin. ⬜
+12. Modrinth and CurseForge browser, modpack import/export. ✅ (search + install shipped; key required for CurseForge)
+13. Skin viewer/changer, server list and quick-join, Discord RPC. ⬜
+14. i18n, then the auto-updater. ⬜
+15. Packaging for all targets, CI, docs, and polish. ⬜
 
 ## Disclaimer
 

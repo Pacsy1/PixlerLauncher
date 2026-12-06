@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Diagnostics.CodeAnalysis;
 using Pixler.Core.Services;
 
 namespace Pixler.Auth;
@@ -36,6 +37,7 @@ public sealed class MinecraftAccount
 
     public string Initial => string.IsNullOrWhiteSpace(Username) ? "?" : Username[..1].ToUpperInvariant();
 
+    [SuppressMessage("Design", "CA5351", Justification = "Minecraft offline player UUIDs are defined as an MD5 hash of the player name by the game protocol.")]
     public static string OfflineUuid(string username)
     {
         var bytes = Encoding.UTF8.GetBytes("OfflinePlayer:" + username);

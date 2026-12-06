@@ -1,0 +1,174 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Pixler.App.Views.SettingsPageView"
+             x:CompileBindings="False">
+
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="24" Spacing="16" MaxWidth="1180">
+
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Appearance" FontSize="20" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding CurrentThemeLine}" Classes="caption" />
+                </StackPanel>
+                <Button Grid.Column="1" Classes="primary" Command="{Binding SaveCommand}" Content="Save changes" VerticalAlignment="Center" />
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                <Border Background="{DynamicResource Surface1Brush}" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1" CornerRadius="18" Padding="20">
+                    <StackPanel Spacing="14">
+                        <TextBlock Text="Theme and color" FontSize="16" FontWeight="SemiBold" />
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Theme" Classes="caption" />
+                            <ComboBox ItemsSource="{Binding Themes}" SelectedItem="{Binding Theme}" HorizontalAlignment="Stretch" MinHeight="40" />
+                        </StackPanel>
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Ambient color" Classes="caption" />
+                            <ComboBox ItemsSource="{Binding AccentModes}" SelectedItem="{Binding AccentMode}" HorizontalAlignment="Stretch" MinHeight="40" />
+                        </StackPanel>
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Fixed accent (hex)" Classes="caption" />
+                            <TextBox Text="{Binding FixedAccent}" PlaceholderText="#7C6CFF" FontFamily="{DynamicResource Font.Mono}" />
+                        </StackPanel>
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Library layout" Classes="caption" />
+                            <ComboBox ItemsSource="{Binding LibraryViews}" SelectedItem="{Binding LibraryView}" HorizontalAlignment="Stretch" MinHeight="40" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Background="{DynamicResource Surface1Brush}" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1" CornerRadius="18" Padding="20">
+                    <StackPanel Spacing="14">
+                        <TextBlock Text="Motion" FontSize="16" FontWeight="SemiBold" />
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Animation preset" Classes="caption" />
+                            <ComboBox ItemsSource="{Binding AnimationPresets}" SelectedItem="{Binding AnimationPreset}" HorizontalAlignment="Stretch" MinHeight="40" />
+                        </StackPanel>
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Speed" Classes="caption" />
+                            <Slider Minimum="0.5" Maximum="2" TickFrequency="0.1" Value="{Binding AnimationSpeed}" />
+                            <TextBlock Text="{Binding AnimationSpeed, StringFormat='{}{0:0.0}x'}" Classes="caption" />
+                        </StackPanel>
+                        <TextBlock Classes="caption" TextWrapping="Wrap" Text="Reduced motion is respected automatically. Smooth is the default." />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Java -->
+            <Border Background="{DynamicResource Surface1Brush}" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1" CornerRadius="18" Padding="20">
+                <StackPanel Spacing="14">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Spacing="3">
+                            <TextBlock Text="Java" FontSize="16" FontWeight="SemiBold" />
+                            <TextBlock Text="Pixler picks a matching runtime, or downloads one when needed." Classes="caption" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                            <Button Command="{Binding DetectJavaCommand}" Content="Detect runtimes" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Runtime source" Classes="caption" />
+                            <ComboBox ItemsSource="{Binding JavaModes}" SelectedItem="{Binding JavaMode}" HorizontalAlignment="Stretch" MinHeight="40" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="6">
+                            <TextBlock Text="Minimum memory (MB)" Classes="caption" />
+                            <NumericUpDown Value="{Binding MinMemoryMb}" Minimum="256" Maximum="65536" Increment="256" FormatString="0" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Spacing="6">
+                            <TextBlock Text="Maximum memory (MB)" Classes="caption" />
+                            <NumericUpDown Value="{Binding MaxMemoryMb}" Minimum="256" Maximum="65536" Increment="512" FormatString="0" />
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Custom Java path (optional)" Classes="caption" />
+                        <TextBox Text="{Binding JavaPath}" PlaceholderText="/usr/bin/java or leave blank for auto" FontFamily="{DynamicResource Font.Mono}" FontSize="12" />
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <ToggleSwitch IsChecked="{Binding AutoDownloadJava}" Content="Download Java automatically when missing" />
+                    </StackPanel>
+
+                    <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="10">
+                        <TextBox Width="90" Text="{Binding JavaDownloadMajor}" PlaceholderText="21" />
+                        <Button Grid.Column="1" Command="{Binding DownloadJavaCommand}" Content="Download Java" />
+                        <TextBlock Grid.Column="2" Text="{Binding JavaStatus}" Classes="caption" VerticalAlignment="Center" TextWrapping="Wrap" />
+                    </Grid>
+
+                    <ItemsControl ItemsSource="{Binding DetectedJava}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{DynamicResource Surface2Brush}" CornerRadius="8" Padding="10,6" Margin="0,0,0,6">
+                                    <TextBlock Text="{Binding}" FontFamily="{DynamicResource Font.Mono}" FontSize="11" TextTrimming="CharacterEllipsis" />
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Network and services -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+                <Border Background="{DynamicResource Surface1Brush}" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1" CornerRadius="18" Padding="20">
+                    <StackPanel Spacing="14">
+                        <TextBlock Text="Network" FontSize="16" FontWeight="SemiBold" />
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="CurseForge API key" Classes="caption" />
+                            <TextBox Text="{Binding CurseForgeApiKey}" PasswordChar="•" PlaceholderText="Optional; Modrinth needs no key" />
+                        </StackPanel>
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Parallel downloads" Classes="caption" />
+                            <NumericUpDown Value="{Binding MaxParallelDownloads}" Minimum="1" Maximum="32" Increment="1" FormatString="0" />
+                        </StackPanel>
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="User agent" Classes="caption" />
+                            <TextBox Text="{Binding UserAgent}" FontFamily="{DynamicResource Font.Mono}" FontSize="11" />
+                        </StackPanel>
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Microsoft client ID" Classes="caption" />
+                            <TextBox Text="{Binding MicrosoftClientId}" PlaceholderText="Azure application client ID" FontFamily="{DynamicResource Font.Mono}" FontSize="11" />
+                        </StackPanel>
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Update channel" Classes="caption" />
+                            <ComboBox ItemsSource="{Binding UpdateChannels}" SelectedItem="{Binding UpdateChannel}" HorizontalAlignment="Stretch" MinHeight="40" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Background="{DynamicResource Surface1Brush}" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1" CornerRadius="18" Padding="20">
+                    <StackPanel Spacing="14">
+                        <TextBlock Text="Data and about" FontSize="16" FontWeight="SemiBold" />
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Data root" Classes="caption" />
+                            <TextBlock Text="{Binding DataRoot}" FontFamily="{DynamicResource Font.Mono}" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Config directory" Classes="caption" />
+                            <TextBlock Text="{Binding ConfigDirectory}" FontFamily="{DynamicResource Font.Mono}" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="Portable mode" Classes="caption" />
+                            <TextBlock Text="{Binding IsPortable}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button Command="{Binding OpenDataCommand}" Content="Open data" />
+                            <Button Command="{Binding OpenConfigCommand}" Content="Open config" />
+                            <Button Command="{Binding OpenLogsCommand}" Content="Logs" />
+                            <Button Classes="ghost" Command="{Binding CopyDataPathCommand}" Content="Copy path" />
+                        </StackPanel>
+                        <Border Height="1" Background="{DynamicResource StrokeBrush}" />
+                        <TextBlock Text="{Binding VersionText}" Classes="caption" />
+                        <TextBlock Classes="caption" TextWrapping="Wrap" Text="Pixler Launcher is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft." />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="{Binding StatusMessage}" Classes="caption" VerticalAlignment="Center" />
+                <Button Grid.Column="1" Classes="primary" Command="{Binding SaveCommand}" Content="Save changes" />
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

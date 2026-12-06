@@ -22,8 +22,12 @@ Pixler Launcher is structured as a layered .NET solution:
 
 ## Data & config
 
-See the README for data locations. Configuration will be stored as JSON in the config directory (Milestone 2).
+See the README for data locations. Configuration is stored as JSON in the config directory.
 
 ## Logging
 
 Serilog writes to console and rolling log files under the logs directory. The bootstrap logger starts in `Program.Main` so startup failures are captured.
+
+## App shell
+
+`Pixler.App` hosts the shell (`MainWindow` + `MainWindowViewModel` implementing `IShell`) and per-page view models. Pages register navigation keys, commands, and activation behavior through the page view models under `Pixler.App/ViewModels`. Runtime services (theming, shell state, toasts) live in `Pixler.App/Services`.

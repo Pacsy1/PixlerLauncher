@@ -120,11 +120,11 @@ public readonly record struct RgbaColor(byte R, byte G, byte B, byte A = 255)
 
         static double HueToRgb(double p, double q, double t)
         {
-            if (t < 0) t += 1;
-            if (t > 1) t -= 1;
-            if (t < 1d / 6) return p + ((q - p) * 6 * t);
-            if (t < 1d / 2) return q;
-            if (t < 2d / 3) return p + ((q - p) * ((2d / 3) - t) * 6);
+            if (t < 0) { t += 1; }
+            if (t > 1) { t -= 1; }
+            if (t < 1d / 6) { return p + ((q - p) * 6 * t); }
+            if (t < 1d / 2) { return q; }
+            if (t < 2d / 3) { return p + ((q - p) * ((2d / 3) - t) * 6); }
             return p;
         }
     }

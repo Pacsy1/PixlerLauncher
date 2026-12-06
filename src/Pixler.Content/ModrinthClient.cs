@@ -108,7 +108,7 @@ public sealed class ModrinthClient : IContentClient
         return ParseVersion(document.RootElement, ContentKind.Mod, null);
     }
 
-    private static IReadOnlyList<ContentVersion> ParseVersions(JsonElement root, ContentKind kind, string? projectId)
+    private static List<ContentVersion> ParseVersions(JsonElement root, ContentKind kind, string? projectId)
     {
         if (root.ValueKind != JsonValueKind.Array)
         {

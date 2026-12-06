@@ -1,0 +1,91 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Pixler.App.Views.SkinsPageView"
+             x:CompileBindings="False">
+
+    <Grid ColumnDefinitions="*,*" ColumnSpacing="16" Margin="24">
+        <!-- Preview -->
+        <Border Background="{DynamicResource Surface1Brush}" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1" CornerRadius="18" Padding="20">
+            <Grid RowDefinitions="Auto,*,Auto" RowSpacing="16">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Your look" FontSize="20" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding AccountLine}" Classes="caption" TextWrapping="Wrap" />
+                </StackPanel>
+
+                <Border Grid.Row="1" Background="{DynamicResource Surface2Brush}" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1" CornerRadius="16" MinHeight="300">
+                    <Grid>
+                        <Image Source="{Binding SelectedSkin.Preview}" Stretch="Uniform" Margin="24" RenderOptions.BitmapInterpolationMode="None" IsVisible="{Binding HasSelection}" />
+                        <StackPanel IsVisible="{Binding !HasSelection}" Spacing="8" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="300">
+                            <TextBlock Text="No skin selected" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                            <TextBlock Text="Import a 64x64 PNG skin to preview it here." Classes="secondary" TextAlignment="Center" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Model" Classes="caption" />
+                        <ComboBox ItemsSource="{Binding Variants}" SelectedItem="{Binding SelectedVariant}" MinWidth="130" MinHeight="40" />
+                    </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{Binding StatusMessage}" Classes="caption" TextWrapping="Wrap" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom">
+                        <Button Command="{Binding RefreshAccountSkinCommand}" Content="Refresh" />
+                        <Button Classes="primary" Command="{Binding ApplyCommand}" IsEnabled="{Binding CanApply}" Content="Apply skin" />
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- Library -->
+        <Border Grid.Column="1" Background="{DynamicResource Surface1Brush}" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1" CornerRadius="18" Padding="20">
+            <Grid RowDefinitions="Auto,*" RowSpacing="14">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Skin library" FontSize="20" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding AccountName}" Classes="caption" />
+                    </StackPanel>
+                    <Button Grid.Column="1" Classes="primary" Command="{Binding ImportCommand}" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <PathIcon Data="{DynamicResource Icon.FolderPlus}" Width="14" Height="14" Foreground="{DynamicResource TextOnAccentBrush}" />
+                            <TextBlock Text="Import PNG" Foreground="{DynamicResource TextOnAccentBrush}" />
+                        </StackPanel>
+                    </Button>
+                </Grid>
+
+                <Border Grid.Row="1" IsVisible="{Binding HasNoLibrary}" Background="{DynamicResource Surface2Brush}" CornerRadius="14" Padding="18" VerticalAlignment="Top">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Nothing imported yet" FontWeight="SemiBold" />
+                        <TextBlock Classes="secondary" Text="Skins you import stay in your local Pixler folder. Apply them to a Microsoft account whenever you like." TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <ListBox Grid.Row="1" ItemsSource="{Binding Library}" SelectedItem="{Binding SelectedSkin}" IsVisible="{Binding HasLibrary}"
+                         Background="Transparent" BorderThickness="0">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal" ItemWidth="142" ItemHeight="180" />
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Width="130" Spacing="6" Margin="0,0,8,8">
+                                <Border Background="{DynamicResource Surface2Brush}" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1" CornerRadius="12" Height="110">
+                                    <Image Source="{Binding Preview}" Stretch="Uniform" Margin="10" RenderOptions.BitmapInterpolationMode="None" />
+                                </Border>
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <StackPanel Spacing="1">
+                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="12" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding AddedText}" Classes="caption" />
+                                    </StackPanel>
+                                    <Button Grid.Column="1" Classes="ghost" Width="28" Height="28" Padding="4" Command="{Binding $parent[UserControl].DataContext.DeleteCommand}" CommandParameter="{Binding}" ToolTip.Tip="Delete">
+                                        <PathIcon Data="{DynamicResource Icon.Trash2}" Width="12" Height="12" Foreground="{DynamicResource DangerBrush}" />
+                                    </Button>
+                                </Grid>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

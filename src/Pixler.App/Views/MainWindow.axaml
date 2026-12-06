@@ -2,38 +2,39 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:Pixler.App.ViewModels"
         x:Class="Pixler.App.Views.MainWindow"
-        x:DataType="vm:MainWindowViewModel"
+        x:CompileBindings="False"
         Title="{Binding Title}"
         Width="1280"
         Height="800"
         MinWidth="960"
         MinHeight="600"
         WindowStartupLocation="CenterScreen"
-        Background="{StaticResource BaseBrush}">
+        Background="{DynamicResource BaseBrush}">
 
     <Grid>
         <!-- Ambient backdrop -->
         <Border>
             <Border.Background>
                 <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
-                    <GradientStop Color="{StaticResource BackdropTopColor}" Offset="0" />
-                    <GradientStop Color="{StaticResource BackdropMidColor}" Offset="0.45" />
-                    <GradientStop Color="{StaticResource BaseColor}" Offset="1" />
+                    <GradientStop Color="{DynamicResource BackdropTopColor}" Offset="0" />
+                    <GradientStop Color="{DynamicResource BackdropMidColor}" Offset="0.45" />
+                    <GradientStop Color="{DynamicResource BaseColor}" Offset="1" />
                 </LinearGradientBrush>
             </Border.Background>
         </Border>
-        <Border HorizontalAlignment="Left" VerticalAlignment="Top" Width="520" Height="520" CornerRadius="999" Margin="120,60,0,0" Opacity="0.35">
+        <Border Background="{Binding SelectedInstance.ArtBrush}" Opacity="0.16" IsHitTestVisible="False" />
+        <Border HorizontalAlignment="Left" VerticalAlignment="Top" Width="560" Height="560" CornerRadius="999" Margin="80,20,0,0" Opacity="0.35" IsHitTestVisible="False">
             <Border.Background>
                 <RadialGradientBrush>
-                    <GradientStop Color="{StaticResource BackdropGlowColor}" Offset="0" />
+                    <GradientStop Color="{DynamicResource BackdropGlowColor}" Offset="0" />
                     <GradientStop Color="#00000000" Offset="1" />
                 </RadialGradientBrush>
             </Border.Background>
         </Border>
-        <Border HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="420" Height="420" CornerRadius="999" Margin="0,0,120,80" Opacity="0.2">
+        <Border HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="460" Height="460" CornerRadius="999" Margin="0,0,80,40" Opacity="0.22" IsHitTestVisible="False">
             <Border.Background>
                 <RadialGradientBrush>
-                    <GradientStop Color="#665AB0FF" Offset="0" />
+                    <GradientStop Color="{DynamicResource AccentGlowColor}" Offset="0" />
                     <GradientStop Color="#00000000" Offset="1" />
                 </RadialGradientBrush>
             </Border.Background>
@@ -42,239 +43,113 @@
         <!-- App layout -->
         <Grid Margin="12" ColumnDefinitions="76,*" RowDefinitions="*,Auto" ColumnSpacing="12" RowSpacing="12">
             <!-- Floating left rail -->
-            <Border Grid.RowSpan="2" Grid.Column="0" Background="{StaticResource Surface1Brush}" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1"
-                    CornerRadius="{StaticResource Radius.Island}" Padding="10,14" BoxShadow="0 8 28 0 #28000000">
+            <Border Grid.RowSpan="2" Grid.Column="0" Background="{DynamicResource Surface1Brush}" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1"
+                    CornerRadius="{DynamicResource Radius.Island}" Padding="10,14" BoxShadow="0 8 28 0 #28000000">
                 <Grid RowDefinitions="Auto,*,Auto">
                     <StackPanel Spacing="14" HorizontalAlignment="Center">
-                        <Border Width="44" Height="44" CornerRadius="14" ClipToBounds="True" Background="{StaticResource Surface2Brush}" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1">
+                        <Border Width="44" Height="44" CornerRadius="14" ClipToBounds="True" Background="{DynamicResource Surface2Brush}" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1">
                             <Image x:Name="LogoImage" Width="44" Height="44" Stretch="UniformToFill" />
                         </Border>
                     </StackPanel>
 
                     <StackPanel Grid.Row="1" Spacing="8" Margin="0,24,0,0" HorizontalAlignment="Center">
-                        <Button Classes="nav" Classes.selected="{Binding IsHomeSelected}" Command="{Binding NavigateCommand}" CommandParameter="Home" ToolTip.Tip="Home">
-                            <PathIcon Data="{StaticResource Icon.Home}" />
+                        <Button Classes="nav" Classes.selected="{Binding IsHomeSelected}" Command="{Binding GoToPageCommand}" CommandParameter="Home" ToolTip.Tip="Home (Ctrl+0)">
+                            <PathIcon Data="{DynamicResource Icon.Home}" />
                         </Button>
-                        <Button Classes="nav" Classes.selected="{Binding IsLibrarySelected}" Command="{Binding NavigateCommand}" CommandParameter="Library" ToolTip.Tip="Library">
-                            <PathIcon Data="{StaticResource Icon.Library}" />
+                        <Button Classes="nav" Classes.selected="{Binding IsLibrarySelected}" Command="{Binding GoToPageCommand}" CommandParameter="Library" ToolTip.Tip="Library">
+                            <PathIcon Data="{DynamicResource Icon.Library}" />
                         </Button>
-                        <Button Classes="nav" Classes.selected="{Binding IsDiscoverSelected}" Command="{Binding NavigateCommand}" CommandParameter="Discover" ToolTip.Tip="Discover">
-                            <PathIcon Data="{StaticResource Icon.Compass}" />
+                        <Button Classes="nav" Classes.selected="{Binding IsDiscoverSelected}" Command="{Binding GoToPageCommand}" CommandParameter="Discover" ToolTip.Tip="Discover">
+                            <PathIcon Data="{DynamicResource Icon.Compass}" />
                         </Button>
-                        <Button Classes="nav" Classes.selected="{Binding IsSkinsSelected}" Command="{Binding NavigateCommand}" CommandParameter="Skins" ToolTip.Tip="Skins">
-                            <PathIcon Data="{StaticResource Icon.Shirt}" />
+                        <Button Classes="nav" Classes.selected="{Binding IsSkinsSelected}" Command="{Binding GoToPageCommand}" CommandParameter="Skins" ToolTip.Tip="Skins">
+                            <PathIcon Data="{DynamicResource Icon.Shirt}" />
                         </Button>
-                        <Button Classes="nav" Classes.selected="{Binding IsServersSelected}" Command="{Binding NavigateCommand}" CommandParameter="Servers" ToolTip.Tip="Servers">
-                            <PathIcon Data="{StaticResource Icon.Server}" />
+                        <Button Classes="nav" Classes.selected="{Binding IsServersSelected}" Command="{Binding GoToPageCommand}" CommandParameter="Servers" ToolTip.Tip="Servers">
+                            <PathIcon Data="{DynamicResource Icon.Server}" />
                         </Button>
-                        <Button Classes="nav" Classes.selected="{Binding IsSettingsSelected}" Command="{Binding NavigateCommand}" CommandParameter="Settings" ToolTip.Tip="Settings">
-                            <PathIcon Data="{StaticResource Icon.Settings}" />
+                        <Button Classes="nav" Classes.selected="{Binding IsSettingsSelected}" Command="{Binding GoToPageCommand}" CommandParameter="Settings" ToolTip.Tip="Settings (Ctrl+,)">
+                            <PathIcon Data="{DynamicResource Icon.Settings}" />
                         </Button>
                     </StackPanel>
 
                     <StackPanel Grid.Row="2" Spacing="8" HorizontalAlignment="Center">
-                        <Button Classes="nav" Classes.selected="{Binding IsAccountsSelected}" Command="{Binding NavigateCommand}" CommandParameter="Accounts" ToolTip.Tip="Accounts">
-                            <PathIcon Data="{StaticResource Icon.User}" />
+                        <Button Classes="nav" Classes.selected="{Binding IsAccountsSelected}" Command="{Binding GoToPageCommand}" CommandParameter="Accounts" ToolTip.Tip="Accounts">
+                            <Grid>
+                                <TextBlock Text="{Binding AccountInitial}" FontWeight="Bold" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Grid>
                         </Button>
                     </StackPanel>
                 </Grid>
             </Border>
 
             <!-- Main content island -->
-            <Border Grid.Column="1" Grid.Row="0" Background="{StaticResource Surface1Brush}" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1"
-                    CornerRadius="{StaticResource Radius.Island}" ClipToBounds="True" BoxShadow="0 8 28 0 #22000000">
+            <Border Grid.Column="1" Grid.Row="0" Background="{DynamicResource Surface1Brush}" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1"
+                    CornerRadius="{DynamicResource Radius.Island}" ClipToBounds="True" BoxShadow="0 8 28 0 #22000000">
                 <Grid RowDefinitions="Auto,*">
                     <!-- Top bar -->
-                    <Border Grid.Row="0" Padding="20,16" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="0,0,0,1">
-                        <Grid ColumnDefinitions="*,Auto">
+                    <Border Grid.Row="0" Padding="20,14" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="0,0,0,1">
+                        <Grid ColumnDefinitions="*,Auto,*">
                             <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-                                <TextBlock Text="{Binding CurrentPageTitle}" FontSize="16" FontWeight="SemiBold" />
-                                <TextBlock Text="{Binding CurrentPageDescription}" Classes="secondary" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="{Binding CurrentPageTitle}" FontSize="15" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding CurrentPageDescription}" Classes="secondary" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="360" />
                             </StackPanel>
-                            <Button Grid.Column="1" Command="{Binding NavigateCommand}" CommandParameter="Discover" Background="{StaticResource Surface2Brush}" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1" CornerRadius="10" Padding="12,8" MinWidth="240" HorizontalContentAlignment="Left">
-                                <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                                    <PathIcon Data="{StaticResource Icon.Search}" Width="14" Height="14" Foreground="{StaticResource TextSecondaryBrush}" />
-                                    <TextBlock Text="Search or press Ctrl+K" Classes="caption" VerticalAlignment="Center" />
-                                </StackPanel>
+
+                            <Button Grid.Column="1" Command="{Binding ToggleCommandPaletteCommand}" Background="{DynamicResource Surface2Brush}"
+                                    BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1" CornerRadius="10" Padding="12,8" MinWidth="260" HorizontalContentAlignment="Left">
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                                    <PathIcon Data="{DynamicResource Icon.Search}" Width="14" Height="14" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                    <TextBlock Grid.Column="1" Text="Search Pixler or run a command" Classes="caption" VerticalAlignment="Center" />
+                                    <Border Grid.Column="2" Background="{DynamicResource Surface3Brush}" CornerRadius="6" Padding="6,2">
+                                        <TextBlock Text="Ctrl K" FontFamily="{DynamicResource Font.Mono}" FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                    </Border>
+                                </Grid>
                             </Button>
+
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" IsVisible="{Binding IsGameRunning}">
+                                    <ProgressBar Width="90" Height="6" Minimum="0" Maximum="1" Value="{Binding LaunchFraction}" VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding LaunchStatus}" Classes="caption" VerticalAlignment="Center" MaxWidth="160" TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                                <Button Command="{Binding GoToPageCommand}" CommandParameter="Accounts" CornerRadius="999" Padding="8,6" Background="{DynamicResource Surface2Brush}">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <Border Width="26" Height="26" CornerRadius="13" Background="{DynamicResource AccentSoftBrush}">
+                                            <TextBlock Text="{Binding AccountInitial}" FontWeight="Bold" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+                                        <TextBlock Text="{Binding AccountName}" VerticalAlignment="Center" FontWeight="SemiBold" MaxWidth="150" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
                         </Grid>
                     </Border>
 
-                    <Grid Grid.Row="1">
-                        <!-- Home page -->
-                        <ScrollViewer IsVisible="{Binding IsHomeSelected}" HorizontalScrollBarVisibility="Disabled">
-                            <StackPanel Margin="24" Spacing="20">
-                                <!-- Hero island -->
-                                <Border CornerRadius="24" ClipToBounds="True" MinHeight="340" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1">
-                                    <Grid>
-                                        <Border>
-                                            <Border.Background>
-                                                <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
-                                                    <GradientStop Color="#4A3F78" Offset="0" />
-                                                    <GradientStop Color="#2B3558" Offset="0.45" />
-                                                    <GradientStop Color="#1D2338" Offset="1" />
-                                                </LinearGradientBrush>
-                                            </Border.Background>
-                                        </Border>
-                                        <Border HorizontalAlignment="Right" VerticalAlignment="Top" Width="320" Height="320" CornerRadius="999" Margin="0,-40,-40,0" Opacity="0.35">
-                                            <Border.Background>
-                                                <RadialGradientBrush>
-                                                    <GradientStop Color="{StaticResource AccentGlowColor}" Offset="0" />
-                                                    <GradientStop Color="#00000000" Offset="1" />
-                                                </RadialGradientBrush>
-                                            </Border.Background>
-                                        </Border>
-                                        <Border>
-                                            <Border.Background>
-                                                <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
-                                                    <GradientStop Color="#20000000" Offset="0" />
-                                                    <GradientStop Color="#800D0F16" Offset="1" />
-                                                </LinearGradientBrush>
-                                            </Border.Background>
-                                        </Border>
-
-                                        <Grid Margin="32" RowDefinitions="Auto,*,Auto">
-                                            <Border Background="#20FFFFFF" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1" CornerRadius="999" Padding="12,6" HorizontalAlignment="Left">
-                                                <TextBlock Text="Selected instance" Classes="caption" />
-                                            </Border>
-
-                                            <StackPanel Grid.Row="1" VerticalAlignment="Center" Spacing="8" Margin="0,20,0,20">
-                                                <TextBlock Text="{Binding SelectedInstance.Name, FallbackValue='No instance yet'}"
-                                                           FontFamily="{StaticResource Font.Display}" FontSize="56" FontWeight="ExtraBold" LetterSpacing="-1.5" />
-                                                <TextBlock Text="{Binding SelectedVersionLine}" FontSize="16" Foreground="{StaticResource TextSecondaryBrush}" />
-                                                <TextBlock Text="{Binding SelectedSummary}" FontSize="14" Foreground="{StaticResource TextSecondaryBrush}" MaxWidth="700" TextWrapping="Wrap" />
-                                            </StackPanel>
-
-                                            <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="12">
-                                                <Button Classes="play" Command="{Binding PlayCommand}">
-                                                    <StackPanel Orientation="Horizontal" Spacing="10">
-                                                        <PathIcon Data="{StaticResource Icon.Play}" Width="16" Height="16" Foreground="{StaticResource TextOnAccentBrush}" />
-                                                        <TextBlock Text="{Binding PlayButtonText}" Foreground="{StaticResource TextOnAccentBrush}" FontWeight="Bold" FontSize="16" />
-                                                    </StackPanel>
-                                                </Button>
-                                                <Button Command="{Binding OpenInstanceSettingsCommand}" ToolTip.Tip="Instance settings">
-                                                    <StackPanel Orientation="Horizontal" Spacing="8">
-                                                        <PathIcon Data="{StaticResource Icon.Settings2}" Width="16" Height="16" />
-                                                        <TextBlock Text="Instance settings" />
-                                                    </StackPanel>
-                                                </Button>
-                                                <Button Classes="ghost" Command="{Binding NavigateCommand}" CommandParameter="Library" ToolTip.Tip="Open library">
-                                                    <StackPanel Orientation="Horizontal" Spacing="8">
-                                                        <PathIcon Data="{StaticResource Icon.Library}" Width="16" Height="16" />
-                                                        <TextBlock Text="Library" />
-                                                    </StackPanel>
-                                                </Button>
-                                            </StackPanel>
-                                        </Grid>
-                                    </Grid>
-                                </Border>
-
-                                <!-- Widgets / info islands -->
-                                <Grid ColumnDefinitions="2*,*" ColumnSpacing="16">
-                                    <Border Background="{StaticResource Surface1Brush}" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1" CornerRadius="{StaticResource Radius.Card}" Padding="20">
-                                        <StackPanel Spacing="14">
-                                            <StackPanel Spacing="4">
-                                                <TextBlock Text="Getting started" FontSize="18" FontWeight="SemiBold" />
-                                                <TextBlock Classes="secondary" Text="Pixler is in early development. The foundation is ready and features will arrive milestone by milestone." TextWrapping="Wrap" />
-                                            </StackPanel>
-                                            <StackPanel Spacing="8">
-                                                <TextBlock Classes="secondary" Text="Create and manage isolated instances" />
-                                                <TextBlock Classes="secondary" Text="Sign in with your Microsoft account" />
-                                                <TextBlock Classes="secondary" Text="Install mods and modpacks from Modrinth and CurseForge" />
-                                                <TextBlock Classes="secondary" Text="Customize themes, layout, and animations" />
-                                            </StackPanel>
-                                            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
-                                                <Button Classes="primary" Command="{Binding CreateInstanceCommand}">
-                                                    <StackPanel Orientation="Horizontal" Spacing="8">
-                                                        <PathIcon Data="{StaticResource Icon.Plus}" Width="14" Height="14" Foreground="{StaticResource TextOnAccentBrush}" />
-                                                        <TextBlock Text="Create instance" Foreground="{StaticResource TextOnAccentBrush}" />
-                                                    </StackPanel>
-                                                </Button>
-                                                <Button Command="{Binding NavigateCommand}" CommandParameter="Discover" Content="Browse mods" />
-                                            </StackPanel>
-                                        </StackPanel>
-                                    </Border>
-
-                                    <Border Grid.Column="1" Background="{StaticResource Surface1Brush}" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1" CornerRadius="{StaticResource Radius.Card}" Padding="20">
-                                        <StackPanel Spacing="12">
-                                            <TextBlock Text="Environment" FontSize="18" FontWeight="SemiBold" />
-                                            <StackPanel Spacing="4">
-                                                <TextBlock Text="Data root" Classes="caption" />
-                                                <TextBlock Text="{Binding DataRoot}" FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource TextSecondaryBrush}" />
-                                            </StackPanel>
-                                            <StackPanel Spacing="4">
-                                                <TextBlock Text="Portable mode" Classes="caption" />
-                                                <TextBlock Text="{Binding IsPortable}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" />
-                                            </StackPanel>
-                                            <Button Classes="ghost" HorizontalAlignment="Left" Command="{Binding NavigateCommand}" CommandParameter="Settings" Content="Open settings" />
-                                            <TextBlock Classes="caption" TextWrapping="Wrap" Margin="0,8,0,0"
-                                                       Text="Pixler Launcher is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft." />
-                                        </StackPanel>
-                                    </Border>
-                                </Grid>
-                            </StackPanel>
-                        </ScrollViewer>
-
-                        <!-- Non-home pages (simple functional placeholders) -->
-                        <Grid IsVisible="{Binding !IsHomeSelected}" Margin="24">
-                            <Border Background="{StaticResource Surface1Brush}" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1" CornerRadius="{StaticResource Radius.Card}" Padding="28" MaxWidth="900" HorizontalAlignment="Left" VerticalAlignment="Top">
-                                <StackPanel Spacing="16">
-                                    <TextBlock Text="{Binding CurrentPageTitle}" FontFamily="{StaticResource Font.Display}" FontSize="40" FontWeight="ExtraBold" />
-                                    <TextBlock Text="{Binding CurrentPageDescription}" Classes="secondary" FontSize="15" TextWrapping="Wrap" MaxWidth="700" />
-                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
-                                        <Button Classes="primary" IsVisible="{Binding IsLibrarySelected}" Command="{Binding CreateInstanceCommand}" Content="Create instance" />
-                                        <Button Classes="primary" IsVisible="{Binding IsSettingsSelected}" Command="{Binding SaveSettingsCommand}" Content="Save settings" />
-                                        <Button IsVisible="{Binding IsAccountsSelected}" Command="{Binding NavigateCommand}" CommandParameter="Home" Content="Back to home" />
-                                        <Button IsVisible="{Binding IsDiscoverSelected}" Command="{Binding NavigateCommand}" CommandParameter="Home" Content="Back to home" />
-                                        <Button IsVisible="{Binding IsSkinsSelected}" Command="{Binding NavigateCommand}" CommandParameter="Home" Content="Back to home" />
-                                        <Button IsVisible="{Binding IsServersSelected}" Command="{Binding NavigateCommand}" CommandParameter="Home" Content="Back to home" />
-                                        <Button Classes="ghost" Command="{Binding NavigateCommand}" CommandParameter="Home" Content="Go home" />
-                                    </StackPanel>
-
-                                    <Border IsVisible="{Binding IsSettingsSelected}" Background="{StaticResource Surface2Brush}" CornerRadius="14" Padding="16" Margin="0,8,0,0">
-                                        <StackPanel Spacing="10">
-                                            <TextBlock Text="Quick settings" FontWeight="SemiBold" />
-                                            <TextBlock Classes="secondary" Text="Theme: Midnight (default). More appearance, Java, animation, account, plugin, and update settings will appear here in upcoming milestones." TextWrapping="Wrap" />
-                                            <TextBlock Classes="secondary" Text="Config file is stored in your Pixler config directory and is created automatically." TextWrapping="Wrap" />
-                                        </StackPanel>
-                                    </Border>
-
-                                    <Border IsVisible="{Binding IsLibrarySelected}" Background="{StaticResource Surface2Brush}" CornerRadius="14" Padding="16" Margin="0,8,0,0">
-                                        <StackPanel Spacing="10">
-                                            <TextBlock Text="Instances" FontWeight="SemiBold" />
-                                            <TextBlock Classes="secondary" Text="{Binding PinnedInstances.Count, StringFormat='Pinned instances: {0}'}" />
-                                            <TextBlock Classes="secondary" Text="Use the dock below to switch instances. Full instance management arrives in Milestone 5." TextWrapping="Wrap" />
-                                            <Button Classes="danger" HorizontalAlignment="Left" Command="{Binding RemoveSelectedInstanceCommand}" Content="Remove selected instance" />
-                                        </StackPanel>
-                                    </Border>
-                                </StackPanel>
-                            </Border>
-                        </Grid>
-                    </Grid>
+                    <!-- Page host -->
+                    <ContentControl Grid.Row="1" Content="{Binding CurrentPage}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
                 </Grid>
             </Border>
 
             <!-- Bottom dock -->
-            <Border Grid.Column="1" Grid.Row="1" HorizontalAlignment="Center" Background="{StaticResource Surface1Brush}" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1"
-                    CornerRadius="{StaticResource Radius.Pill}" Padding="10,8" BoxShadow="0 12 36 0 #30000000">
+            <Border Grid.Column="1" Grid.Row="1" HorizontalAlignment="Center" Background="{DynamicResource Surface1Brush}" BorderBrush="{DynamicResource StrokeBrush}" BorderThickness="1"
+                    CornerRadius="{DynamicResource Radius.Pill}" Padding="10,8" BoxShadow="0 12 36 0 #30000000">
                 <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                    <ItemsControl ItemsSource="{Binding PinnedInstances}">
+                    <ItemsControl ItemsSource="{Binding Instances}">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
                                 <StackPanel Orientation="Horizontal" Spacing="8" />
                             </ItemsPanelTemplate>
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
-                            <DataTemplate x:DataType="vm:InstanceEntryViewModel">
+                            <DataTemplate>
                                 <Button Classes="dock-item"
                                         Classes.selected="{Binding IsSelected}"
-                                        Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).SelectInstanceCommand}"
+                                        Command="{Binding $parent[Window].DataContext.SelectDockInstanceCommand}"
                                         CommandParameter="{Binding}"
                                         ToolTip.Tip="{Binding Name}"
                                         Width="52" Height="52">
                                     <Grid>
-                                        <TextBlock Text="{Binding Initial}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16" FontWeight="Bold" />
-                                        <Border Width="6" Height="6" CornerRadius="3" Background="{StaticResource AccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,4"
+                                        <Border Background="{Binding ArtBrush}" CornerRadius="11" Margin="3" ClipToBounds="True" />
+                                        <TextBlock Text="{Binding Initial}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="17" FontWeight="Bold" />
+                                        <Border Width="6" Height="6" CornerRadius="3" Background="{DynamicResource AccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,4"
                                                 IsVisible="{Binding IsSelected}" />
                                     </Grid>
                                 </Button>
@@ -282,16 +157,168 @@
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
 
-                    <Button Classes="dock-item" Command="{Binding CreateInstanceCommand}" ToolTip.Tip="Create instance" Width="52" Height="52">
-                        <PathIcon Data="{StaticResource Icon.Plus}" Width="18" Height="18" />
+                    <Button Classes="dock-item" Command="{Binding OpenCreateInstanceCommand}" ToolTip.Tip="Create instance (Ctrl+N)" Width="52" Height="52">
+                        <PathIcon Data="{DynamicResource Icon.Plus}" Width="18" Height="18" />
                     </Button>
+
+                    <Border Width="1" Height="28" Background="{DynamicResource StrokeBrush}" Margin="4,0" />
+
+                    <TextBlock Text="{Binding StatusText}" Classes="caption" VerticalAlignment="Center" MaxWidth="260" TextTrimming="CharacterEllipsis" Margin="6,0,8,0" />
                 </StackPanel>
             </Border>
         </Grid>
 
-        <!-- Status text overlay (subtle) -->
-        <Border VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="104,0,0,18" Padding="0" IsHitTestVisible="False">
-            <TextBlock Text="{Binding StatusText}" Classes="caption" Opacity="0.85" />
-        </Border>
+        <!-- Toasts -->
+        <ItemsControl ItemsSource="{Binding Toasts}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,56,28,0" IsHitTestVisible="False" Width="380">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="{DynamicResource SurfaceSolidBrush}" BorderBrush="{DynamicResource StrokeStrongBrush}" BorderThickness="1"
+                            CornerRadius="14" Padding="14,12" Margin="0,0,0,10" BoxShadow="0 12 36 0 #40000000">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                            <Border Width="4" CornerRadius="2" Background="{DynamicResource AccentBrush}" />
+                            <TextBlock Grid.Column="1" Text="{Binding Message}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <!-- Command palette -->
+        <Grid IsVisible="{Binding IsCommandPaletteVisible}" Background="{DynamicResource ScrimBrush}">
+            <Border Width="620" MaxHeight="520" VerticalAlignment="Top" Margin="0,120,0,0"
+                    Background="{DynamicResource SurfaceSolidBrush}" BorderBrush="{DynamicResource StrokeStrongBrush}" BorderThickness="1"
+                    CornerRadius="{DynamicResource Radius.Island}" Padding="14" BoxShadow="0 18 50 0 #55000000">
+                <Grid RowDefinitions="Auto,*" RowSpacing="10">
+                    <TextBox x:Name="PaletteSearch" Text="{Binding PaletteQuery}" PlaceholderText="Type a command or page..." FontSize="16" MinHeight="46" />
+                    <ListBox Grid.Row="1" ItemsSource="{Binding PaletteItems}" SelectedItem="{Binding SelectedPaletteItem}" Background="Transparent" BorderThickness="0">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Button Classes="ghost" HorizontalContentAlignment="Stretch" Padding="10,8" Command="{Binding $parent[Window].DataContext.ExecutePaletteItemCommand}" CommandParameter="{Binding}">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                        <StackPanel Spacing="2">
+                                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                                            <TextBlock Text="{Binding Subtitle}" Classes="caption" />
+                                        </StackPanel>
+                                        <Border Grid.Column="1" Background="{DynamicResource Surface2Brush}" CornerRadius="6" Padding="8,3" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Category}" Classes="caption" />
+                                        </Border>
+                                    </Grid>
+                                </Button>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Create instance -->
+        <Grid IsVisible="{Binding IsCreateInstanceVisible}" Background="{DynamicResource ScrimBrush}">
+            <Border Width="520" VerticalAlignment="Center" Background="{DynamicResource SurfaceSolidBrush}" BorderBrush="{DynamicResource StrokeStrongBrush}" BorderThickness="1"
+                    CornerRadius="{DynamicResource Radius.Island}" Padding="24" BoxShadow="0 18 50 0 #55000000">
+                <StackPanel Spacing="16">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Create an instance" FontFamily="{DynamicResource Font.Display}" FontSize="26" FontWeight="ExtraBold" />
+                        <TextBlock Text="Each instance keeps its own world, mods, and settings." Classes="secondary" TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Name" Classes="caption" />
+                        <TextBox x:Name="CreateNameBox" Text="{Binding NewInstanceName}" PlaceholderText="My survival world" />
+                    </StackPanel>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Minecraft version" Classes="caption" />
+                            <ComboBox ItemsSource="{Binding AvailableVersions}" SelectedItem="{Binding SelectedMinecraftVersion}" HorizontalAlignment="Stretch" MinHeight="40" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="6">
+                            <TextBlock Text="Loader" Classes="caption" />
+                            <ComboBox ItemsSource="{Binding Loaders}" SelectedItem="{Binding NewLoader}" HorizontalAlignment="Stretch" MinHeight="40" />
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Spacing="6" IsVisible="{Binding ShowLoaderVersion}">
+                        <TextBlock Text="Loader version (optional)" Classes="caption" />
+                        <TextBox Text="{Binding NewLoaderVersion}" PlaceholderText="latest" />
+                    </StackPanel>
+
+                    <TextBlock Text="{Binding LoaderHint}" Classes="caption" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding CreateInstanceError}" Foreground="{DynamicResource DangerBrush}" TextWrapping="Wrap" IsVisible="{Binding HasCreateError}" />
+                    <TextBlock Text="Loading versions..." Classes="caption" IsVisible="{Binding IsLoadingVersions}" />
+
+                    <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+                        <Button Command="{Binding CancelCreateInstanceCommand}" Content="Cancel" />
+                        <Button Classes="primary" Command="{Binding ConfirmCreateInstanceCommand}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <PathIcon Data="{DynamicResource Icon.Plus}" Width="14" Height="14" Foreground="{DynamicResource TextOnAccentBrush}" />
+                                <TextBlock Text="Create instance" Foreground="{DynamicResource TextOnAccentBrush}" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Confirm dialog -->
+        <Grid IsVisible="{Binding IsConfirmVisible}" Background="{DynamicResource ScrimBrush}">
+            <Border Width="440" VerticalAlignment="Center" Background="{DynamicResource SurfaceSolidBrush}" BorderBrush="{DynamicResource StrokeStrongBrush}" BorderThickness="1"
+                    CornerRadius="{DynamicResource Radius.Island}" Padding="24" BoxShadow="0 18 50 0 #55000000">
+                <StackPanel Spacing="14">
+                    <TextBlock Text="{Binding ConfirmTitle}" FontSize="20" FontWeight="Bold" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding ConfirmMessage}" Classes="secondary" TextWrapping="Wrap" />
+                    <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+                        <Button Command="{Binding ConfirmCancelCommand}" Content="Cancel" />
+                        <Button Classes="danger" Command="{Binding ConfirmAcceptCommand}" Content="{Binding ConfirmLabel}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Onboarding -->
+        <Grid IsVisible="{Binding IsOnboardingVisible}" Background="{DynamicResource ScrimBrush}">
+            <Border Width="600" VerticalAlignment="Center" Background="{DynamicResource SurfaceSolidBrush}" BorderBrush="{DynamicResource StrokeStrongBrush}" BorderThickness="1"
+                    CornerRadius="{DynamicResource Radius.Island}" Padding="30" BoxShadow="0 18 50 0 #55000000">
+                <StackPanel Spacing="22">
+                    <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                        <Border Width="40" Height="40" CornerRadius="12" Background="{DynamicResource AccentSoftBrush}" ClipToBounds="True">
+                            <TextBlock Text="P" FontFamily="{DynamicResource Font.Display}" FontSize="20" FontWeight="ExtraBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock Text="Pixler Launcher" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="{Binding OnboardingTitle}" FontFamily="{DynamicResource Font.Display}" FontSize="34" FontWeight="ExtraBold" LetterSpacing="-1" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding OnboardingDescription}" Classes="secondary" FontSize="15" TextWrapping="Wrap" LineHeight="24" />
+                    </StackPanel>
+
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16" IsVisible="{Binding IsOnboardingStepOne}">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Theme" Classes="caption" />
+                            <ComboBox Width="220" ItemsSource="{Binding Themes}" SelectedItem="{Binding OnboardingTheme}" HorizontalAlignment="Stretch" MinHeight="40" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="6">
+                            <TextBlock Text="Ambient color" Classes="caption" />
+                            <ComboBox ItemsSource="{Binding AccentModes}" SelectedItem="{Binding OnboardingAccentMode}" HorizontalAlignment="Stretch" MinHeight="40" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Border IsVisible="{Binding IsOnboardingStepTwo}" Background="{DynamicResource Surface2Brush}" CornerRadius="14" Padding="16">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Pixler never creates instances for you." FontWeight="SemiBold" />
+                            <TextBlock Classes="secondary" Text="Add your Microsoft account and create your first instance whenever you are ready. You can always do both later from the sidebar." TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                        <TextBlock Text="{Binding OnboardingProgressText}" Classes="caption" VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10">
+                            <Button Command="{Binding SkipOnboardingCommand}" Classes="ghost" Content="Skip" />
+                            <Button Command="{Binding OnboardingBackCommand}" Content="Back" IsVisible="{Binding !IsOnboardingFirst}" />
+                            <Button Classes="primary" Command="{Binding OnboardingNextCommand}" Content="{Binding OnboardingNextLabel}" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
     </Grid>
 </Window>
