@@ -17,8 +17,8 @@ public class ConfigServiceTests
 
             var config = await service.LoadAsync();
 
-            Assert.Equal("Deepslate", config.Ui.Theme);
-            Assert.Equal("Subtle", config.Animations.Preset);
+            Assert.Equal("Midnight", config.Ui.Theme);
+            Assert.Equal("Smooth", config.Animations.Preset);
             Assert.True(File.Exists(Path.Combine(paths.ConfigDirectory, "config.json")));
         }
         finally
@@ -50,10 +50,10 @@ public class ConfigServiceTests
             var service = new ConfigService(paths);
             var config = await service.LoadAsync();
 
-            Assert.Equal("Deepslate", config.Ui.Theme);
+            Assert.Equal("Midnight", config.Ui.Theme);
             Assert.Equal(960, config.Ui.WindowWidth);
             Assert.Equal(600, config.Ui.WindowHeight);
-            Assert.Equal("Subtle", config.Animations.Preset);
+            Assert.Equal("Smooth", config.Animations.Preset);
             Assert.Equal(2.0, config.Animations.SpeedMultiplier);
             Assert.Equal("auto", config.Java.Mode);
             Assert.Equal(256, config.Java.MinMemoryMb);

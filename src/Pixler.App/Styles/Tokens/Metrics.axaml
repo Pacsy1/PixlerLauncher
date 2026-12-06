@@ -9,6 +9,7 @@
   <sys:Double x:Key="Space.5">24</sys:Double>
   <sys:Double x:Key="Space.6">32</sys:Double>
   <sys:Double x:Key="Space.7">48</sys:Double>
+  <sys:Double x:Key="Space.8">64</sys:Double>
 
   <Thickness x:Key="Thickness.1">4</Thickness>
   <Thickness x:Key="Thickness.2">8</Thickness>
@@ -18,19 +19,21 @@
   <Thickness x:Key="Thickness.6">32</Thickness>
 
   <!-- Radii -->
-  <CornerRadius x:Key="Radius.Game">2</CornerRadius>
-  <CornerRadius x:Key="Radius.Input">8</CornerRadius>
-  <CornerRadius x:Key="Radius.Panel">12</CornerRadius>
+  <CornerRadius x:Key="Radius.Window">20</CornerRadius>
+  <CornerRadius x:Key="Radius.Island">24</CornerRadius>
+  <CornerRadius x:Key="Radius.Card">18</CornerRadius>
+  <CornerRadius x:Key="Radius.Control">12</CornerRadius>
+  <CornerRadius x:Key="Radius.Small">8</CornerRadius>
   <CornerRadius x:Key="Radius.Pill">999</CornerRadius>
 
   <!-- Layout -->
-  <sys:Double x:Key="NavRailWidth">72</sys:Double>
-  <sys:Double x:Key="NavRailExpandedWidth">240</sys:Double>
+  <sys:Double x:Key="NavRailWidth">76</sys:Double>
+  <sys:Double x:Key="NavRailExpandedWidth">220</sys:Double>
   <sys:Double x:Key="ContentMaxWidth">1200</sys:Double>
 
   <!-- Motion tokens -->
-  <sys:TimeSpan x:Key="Motion.Fast">0:0:0.09</sys:TimeSpan>
-  <sys:TimeSpan x:Key="Motion.Base">0:0:0.16</sys:TimeSpan>
-  <sys:TimeSpan x:Key="Motion.Slow">0:0:0.24</sys:TimeSpan>
-  <sys:TimeSpan x:Key="Motion.Page">0:0:0.16</sys:TimeSpan>
+  <sys:TimeSpan x:Key="Motion.Fast">0:0:0.12</sys:TimeSpan>
+  <sys:TimeSpan x:Key="Motion.Base">0:0:0.2</sys:TimeSpan>
+  <sys:TimeSpan x:Key="Motion.Slow">0:0:0.32</sys:TimeSpan>
+  <sys:TimeSpan x:Key="Motion.Morph">0:0:0.5</sys:TimeSpan>
 </ResourceDictionary>

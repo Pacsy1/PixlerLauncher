@@ -6,18 +6,16 @@
         <ResourceInclude Source="avares://Pixler.App/Styles/Tokens/Colors.axaml" />
         <ResourceInclude Source="avares://Pixler.App/Styles/Tokens/Metrics.axaml" />
         <ResourceInclude Source="avares://Pixler.App/Styles/Tokens/Typography.axaml" />
+        <ResourceInclude Source="avares://Pixler.App/Styles/Tokens/Icons.axaml" />
       </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
   </Styles.Resources>
 
-  <!-- Base text -->
   <Style Selector="TextBlock">
     <Setter Property="FontFamily" Value="{StaticResource Font.Body}" />
     <Setter Property="FontSize" Value="{StaticResource FontSize.Body}" />
     <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
-    <Setter Property="TextWrapping" Value="Wrap" />
   </Style>
-
   <Style Selector="TextBlock.caption">
     <Setter Property="FontSize" Value="{StaticResource FontSize.Caption}" />
     <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
@@ -25,108 +23,142 @@
   <Style Selector="TextBlock.secondary">
     <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
   </Style>
-  <Style Selector="TextBlock.title">
-    <Setter Property="FontFamily" Value="{StaticResource Font.Display}" />
-    <Setter Property="FontSize" Value="{StaticResource FontSize.Heading}" />
-    <Setter Property="FontWeight" Value="Bold" />
-  </Style>
-  <Style Selector="TextBlock.display">
-    <Setter Property="FontFamily" Value="{StaticResource Font.Display}" />
-    <Setter Property="FontSize" Value="{StaticResource FontSize.Display}" />
-    <Setter Property="FontWeight" Value="Bold" />
+  <Style Selector="TextBlock.tertiary">
+    <Setter Property="Foreground" Value="{StaticResource TextTertiaryBrush}" />
   </Style>
 
-  <!-- Focus visible ring -->
   <Style Selector=":is(Control):focus-visible">
     <Setter Property="FocusAdorner">
       <FocusAdornerTemplate>
-        <Border BorderThickness="2"
-                BorderBrush="{StaticResource FocusBrush}"
-                CornerRadius="4"
-                Margin="-2" />
+        <Border BorderThickness="2" BorderBrush="{StaticResource FocusBrush}" CornerRadius="10" Margin="-3" />
       </FocusAdornerTemplate>
     </Setter>
   </Style>
 
-  <!-- Buttons: calm default -->
+  <!-- Default button -->
   <Style Selector="Button">
     <Setter Property="FontFamily" Value="{StaticResource Font.Body}" />
     <Setter Property="FontSize" Value="{StaticResource FontSize.Body}" />
     <Setter Property="FontWeight" Value="SemiBold" />
     <Setter Property="Padding" Value="16,10" />
-    <Setter Property="MinHeight" Value="36" />
-    <Setter Property="CornerRadius" Value="{StaticResource Radius.Input}" />
-    <Setter Property="Background" Value="{StaticResource RaisedBackgroundBrush}" />
+    <Setter Property="MinHeight" Value="40" />
+    <Setter Property="CornerRadius" Value="{StaticResource Radius.Control}" />
+    <Setter Property="Background" Value="{StaticResource Surface2Brush}" />
     <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource BorderSubtleBrush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource StrokeBrush}" />
     <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
   </Style>
   <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{StaticResource SurfaceHoverBrush}" />
+    <Setter Property="Background" Value="{StaticResource Surface3Brush}" />
+    <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
   </Style>
-  <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{StaticResource SurfacePressedBrush}" />
-  </Style>
-
-  <!-- Primary action button (non-play) -->
-  <Style Selector="Button.primary">
-    <Setter Property="Background" Value="{StaticResource AmethystBrush}" />
-    <Setter Property="Foreground" Value="{StaticResource BoneBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource AmethystBrush}" />
+  <Style Selector="Button:pressed">
+    <Setter Property="RenderTransform" Value="scale(0.98)" />
   </Style>
 
-  <!-- Ghost button -->
+  <Style Selector="Button.primary /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource TextOnAccentBrush}" />
+  </Style>
+  <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource AccentHoverBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource TextOnAccentBrush}" />
+  </Style>
+  <Style Selector="Button.primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource AccentPressedBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource TextOnAccentBrush}" />
+  </Style>
+
   <Style Selector="Button.ghost">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderBrush" Value="Transparent" />
   </Style>
+  <Style Selector="Button.ghost:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource Surface2Brush}" />
+  </Style>
 
-  <!-- Play button: blocky, bevelled, Glowstone (only Glowstone element) -->
+  <Style Selector="Button.danger /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="#33FF6B7A" />
+    <Setter Property="Foreground" Value="#FFB3BB" />
+    <Setter Property="BorderBrush" Value="#55FF6B7A" />
+  </Style>
+
+  <!-- Play button: pill, accent, dominant -->
   <Style Selector="Button.play">
-    <Setter Property="Background" Value="{StaticResource GlowstoneBrush}" />
-    <Setter Property="Foreground" Value="{StaticResource TextOnGlowstoneBrush}" />
-    <Setter Property="FontFamily" Value="{StaticResource Font.Display}" />
-    <Setter Property="FontSize" Value="20" />
-    <Setter Property="FontWeight" Value="Bold" />
-    <Setter Property="Padding" Value="28,14" />
     <Setter Property="MinWidth" Value="180" />
     <Setter Property="MinHeight" Value="52" />
-    <Setter Property="CornerRadius" Value="{StaticResource Radius.Game}" />
-    <Setter Property="BorderThickness" Value="2" />
-    <Setter Property="BorderBrush" Value="{StaticResource BevelDarkBrush}" />
-    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="Padding" Value="28,14" />
+    <Setter Property="CornerRadius" Value="{StaticResource Radius.Pill}" />
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource TextOnAccentBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
   </Style>
   <Style Selector="Button.play:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="#F8C75E" />
-    <Setter Property="Foreground" Value="{StaticResource TextOnGlowstoneBrush}" />
-  </Style>
-  <Style Selector="Button.play:pressed">
-    <Setter Property="RenderTransform" Value="translateY(1px)" />
+    <Setter Property="Background" Value="{StaticResource AccentHoverBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource TextOnAccentBrush}" />
   </Style>
   <Style Selector="Button.play:pressed /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="#DFA72F" />
-    <Setter Property="Foreground" Value="{StaticResource TextOnGlowstoneBrush}" />
+    <Setter Property="Background" Value="{StaticResource AccentPressedBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource TextOnAccentBrush}" />
   </Style>
 
-  <!-- Nav items -->
+  <!-- Nav rail buttons -->
   <Style Selector="Button.nav">
+    <Setter Property="Width" Value="44" />
+    <Setter Property="Height" Value="44" />
+    <Setter Property="Padding" Value="10" />
+    <Setter Property="CornerRadius" Value="14" />
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderBrush" Value="Transparent" />
     <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
-    <Setter Property="Padding" Value="10" />
-    <Setter Property="MinWidth" Value="44" />
-    <Setter Property="MinHeight" Value="44" />
-    <Setter Property="HorizontalContentAlignment" Value="Center" />
-    <Setter Property="CornerRadius" Value="{StaticResource Radius.Input}" />
   </Style>
   <Style Selector="Button.nav:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{StaticResource SurfaceHoverBrush}" />
+    <Setter Property="Background" Value="{StaticResource Surface2Brush}" />
     <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
   </Style>
   <Style Selector="Button.nav.selected">
-    <Setter Property="Background" Value="{StaticResource SelectionBgBrush}" />
+    <Setter Property="Background" Value="{StaticResource AccentSoftBrush}" />
     <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
-    <Setter Property="BorderBrush" Value="{StaticResource AmethystBrush}" />
+  </Style>
+  <Style Selector="Button.nav.selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource AccentSoftBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+  </Style>
+
+  <!-- Dock icon button -->
+  <Style Selector="Button.dock-item">
+    <Setter Property="Width" Value="48" />
+    <Setter Property="Height" Value="48" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="CornerRadius" Value="14" />
+    <Setter Property="Background" Value="{StaticResource Surface2Brush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource StrokeBrush}" />
     <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="Button.dock-item:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{StaticResource Surface3Brush}" />
+  </Style>
+  <Style Selector="Button.dock-item.selected">
+    <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+
+  <Style Selector="PathIcon">
+    <Setter Property="Foreground" Value="{Binding $parent[Button].Foreground}" />
+    <Setter Property="Width" Value="20" />
+    <Setter Property="Height" Value="20" />
+  </Style>
+
+  <Style Selector="TextBox">
+    <Setter Property="CornerRadius" Value="{StaticResource Radius.Control}" />
+    <Setter Property="Background" Value="{StaticResource Surface2Brush}" />
+    <Setter Property="BorderBrush" Value="{StaticResource StrokeBrush}" />
+    <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+    <Setter Property="Padding" Value="12,10" />
+    <Setter Property="MinHeight" Value="40" />
   </Style>
 </Styles>

@@ -17,7 +17,7 @@ public sealed class AppConfig
 
 public sealed class UiConfig
 {
-    public string Theme { get; set; } = "Deepslate";
+    public string Theme { get; set; } = "Midnight";
     public string Language { get; set; } = "system";
     public bool UseNativeWindowDecorations { get; set; } = true;
     public double WindowWidth { get; set; } = 1280;
@@ -26,8 +26,8 @@ public sealed class UiConfig
 
 public sealed class AnimationConfig
 {
-    /// <summary>Preset: Off, Subtle, Lively.</summary>
-    public string Preset { get; set; } = "Subtle";
+    /// <summary>Preset: Off, Smooth, Expressive.</summary>
+    public string Preset { get; set; } = "Smooth";
     public bool RespectReducedMotion { get; set; } = true;
     public double SpeedMultiplier { get; set; } = 1.0;
 }

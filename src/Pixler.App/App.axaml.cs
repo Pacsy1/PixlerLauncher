@@ -76,6 +76,7 @@ public partial class App : Application
         // Core services
         services.AddSingleton<IAppPaths, AppPaths>();
         services.AddSingleton<IConfigService, ConfigService>();
+        services.AddSingleton<Pixler.Core.Instances.IInstanceStore, Pixler.Core.Instances.InstanceStore>();
 
         // App services
         services.AddSingleton<BrandingService>();

@@ -1,41 +1,42 @@
 using System.Collections.ObjectModel;
+using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Pixler.Core.Config;
+using Pixler.Core.Instances;
 using Pixler.Core.Services;
 
 namespace Pixler.App.ViewModels;
 
 public partial class MainWindowViewModel : ViewModelBase
 {
-    public MainWindowViewModel(IAppPaths appPaths)
+    private readonly IConfigService _configService;
+    private readonly IInstanceStore _instanceStore;
+    private int _instanceCounter;
+
+    public MainWindowViewModel(IAppPaths appPaths, IConfigService configService, IInstanceStore instanceStore)
     {
+        _configService = configService;
+        _instanceStore = instanceStore;
         DataRoot = appPaths.DataRoot;
         IsPortable = appPaths.IsPortable;
-        StatusText = "Ready. Create an instance to get started.";
-
-        PinnedInstances =
-        [
-            new InstanceSlotViewModel(1, "Survival", "1.21.4", "Fabric", "47 mods · played 38 h", true),
-            new InstanceSlotViewModel(2, "Create", "1.20.1", "Forge", "126 mods · played 12 h", false),
-            new InstanceSlotViewModel(3, "Vanilla", "1.21.4", "Vanilla", "No mods · played 4 h", false),
-            new InstanceSlotViewModel(4, "Snapshot", "24w14a", "Vanilla", "Testing latest snapshot", false),
-            new InstanceSlotViewModel(5, "Skyblock", "1.20.4", "Quilt", "32 mods · played 9 h", false),
-            new InstanceSlotViewModel(6, "Empty slot", "", "", "Pin an instance here", false, isEmpty: true),
-            new InstanceSlotViewModel(7, "Empty slot", "", "", "Pin an instance here", false, isEmpty: true),
-            new InstanceSlotViewModel(8, "Empty slot", "", "", "Pin an instance here", false, isEmpty: true),
-            new InstanceSlotViewModel(9, "Empty slot", "", "", "Pin an instance here", false, isEmpty: true),
-        ];
-
-        SelectedInstance = PinnedInstances[0];
         SelectedNav = "Home";
+        PinnedInstances = [];
+        StatusText = "No instances yet. Create your first one to get started.";
+        _ = LoadInstancesAsync();
     }
 
     public static string Title => "Pixler Launcher";
 
-    public ObservableCollection<InstanceSlotViewModel> PinnedInstances { get; }
+    public ObservableCollection<InstanceEntryViewModel> PinnedInstances { get; }
 
     [ObservableProperty]
-    public partial InstanceSlotViewModel SelectedInstance { get; set; }
+    [NotifyPropertyChangedFor(nameof(HasSelectedInstance))]
+    [NotifyPropertyChangedFor(nameof(ShowEmptyState))]
+    [NotifyPropertyChangedFor(nameof(SelectedSummary))]
+    [NotifyPropertyChangedFor(nameof(SelectedVersionLine))]
+    [NotifyPropertyChangedFor(nameof(PlayButtonText))]
+    public partial InstanceEntryViewModel? SelectedInstance { get; set; }
 
     [ObservableProperty]
     public partial string SelectedNav { get; set; }
@@ -50,57 +51,211 @@ public partial class MainWindowViewModel : ViewModelBase
     public partial bool IsPortable { get; set; }
 
     [ObservableProperty]
-    public partial bool IsLaunching { get; set; }
+    [NotifyPropertyChangedFor(nameof(PlayButtonText))]
+    public partial bool IsPreparingLaunch { get; set; }
 
-    [ObservableProperty]
-    public partial string PlayButtonText { get; set; } = "Play";
+    public bool HasSelectedInstance => SelectedInstance is not null;
+    public bool ShowEmptyState => SelectedInstance is null;
 
-    public string SelectedSummary => SelectedInstance.IsEmpty
-        ? "Choose an instance slot to pin an instance for quick launch."
-        : $"{SelectedInstance.Loader} · {SelectedInstance.Details}";
+    public string SelectedSummary => SelectedInstance is null
+        ? "Create an instance to start playing. Your instances will appear in the dock below."
+        : $"{SelectedInstance.Loader} · {SelectedInstance.Version} · {SelectedInstance.Details}";
 
-    public string SelectedVersionLine => SelectedInstance.IsEmpty
+    public string SelectedVersionLine => SelectedInstance is null
         ? "No instance selected"
         : $"Minecraft {SelectedInstance.Version}";
 
-    partial void OnSelectedInstanceChanged(InstanceSlotViewModel value)
+    public string PlayButtonText
     {
-        foreach (var slot in PinnedInstances)
+        get
         {
-            slot.IsSelected = ReferenceEquals(slot, value);
-        }
+            if (SelectedInstance is null)
+            {
+                return "Create instance";
+            }
 
-        OnPropertyChanged(nameof(SelectedSummary));
-        OnPropertyChanged(nameof(SelectedVersionLine));
-        StatusText = value.IsEmpty ? "Select a pinned instance or create a new one." : $"Selected {value.Name} ({value.Version}).";
+            return IsPreparingLaunch ? "Preparing..." : "Play";
+        }
+    }
+
+    public string CurrentPageTitle => SelectedNav switch
+    {
+        "Home" => "Home",
+        "Library" => "Library",
+        "Discover" => "Discover",
+        "Skins" => "Skins",
+        "Servers" => "Servers",
+        "Settings" => "Settings",
+        "Accounts" => "Accounts",
+        _ => SelectedNav
+    };
+
+    public string CurrentPageDescription => SelectedNav switch
+    {
+        "Home" => "Your selected instance and quick actions.",
+        "Library" => "All your instances will appear here. Create one to get started.",
+        "Discover" => "Browse mods and modpacks from Modrinth and CurseForge.",
+        "Skins" => "Manage and preview your Minecraft skins.",
+        "Servers" => "Save servers and quick-join them from the launcher.",
+        "Settings" => "Configure Pixler Launcher. More options are coming in upcoming milestones.",
+        "Accounts" => "Sign in with your Microsoft account to play Minecraft.",
+        _ => "This section is coming soon."
+    };
+
+    public bool IsHomeSelected => SelectedNav == "Home";
+    public bool IsLibrarySelected => SelectedNav == "Library";
+    public bool IsDiscoverSelected => SelectedNav == "Discover";
+    public bool IsSkinsSelected => SelectedNav == "Skins";
+    public bool IsServersSelected => SelectedNav == "Servers";
+    public bool IsSettingsSelected => SelectedNav == "Settings";
+    public bool IsAccountsSelected => SelectedNav == "Accounts";
+
+    partial void OnSelectedInstanceChanged(InstanceEntryViewModel? value)
+    {
+        foreach (var instance in PinnedInstances)
+        {
+            instance.IsSelected = ReferenceEquals(instance, value);
+        }
+    }
+
+    partial void OnSelectedNavChanged(string value)
+    {
+        OnPropertyChanged(nameof(CurrentPageTitle));
+        OnPropertyChanged(nameof(CurrentPageDescription));
+        OnPropertyChanged(nameof(IsHomeSelected));
+        OnPropertyChanged(nameof(IsLibrarySelected));
+        OnPropertyChanged(nameof(IsDiscoverSelected));
+        OnPropertyChanged(nameof(IsSkinsSelected));
+        OnPropertyChanged(nameof(IsServersSelected));
+        OnPropertyChanged(nameof(IsSettingsSelected));
+        OnPropertyChanged(nameof(IsAccountsSelected));
     }
 
     [RelayCommand]
-    private void SelectSlot(InstanceSlotViewModel? slot)
+    private void SelectInstance(InstanceEntryViewModel? instance)
     {
-        if (slot is null || slot.IsEmpty)
+        if (instance is null)
         {
-            StatusText = "This slot is empty. Instance pinning will be available in a later milestone.";
             return;
         }
 
-        SelectedInstance = slot;
+        SelectedInstance = instance;
+        StatusText = $"Selected {instance.Name}.";
+        if (SelectedNav != "Home")
+        {
+            SelectedNav = "Home";
+        }
+    }
+
+    private async Task LoadInstancesAsync()
+    {
+        try
+        {
+            var instances = await _instanceStore.LoadAsync().ConfigureAwait(true);
+            PinnedInstances.Clear();
+            foreach (var instance in instances)
+            {
+                PinnedInstances.Add(InstanceEntryViewModel.FromModel(instance));
+            }
+
+            _instanceCounter = PinnedInstances.Count;
+            SelectedInstance = PinnedInstances.FirstOrDefault();
+            StatusText = SelectedInstance is null
+                ? "No instances yet. Create your first one to get started."
+                : $"Selected {SelectedInstance.Name}.";
+        }
+        catch (Exception ex)
+        {
+            StatusText = $"Could not load instances: {ex.Message}";
+        }
+    }
+
+    private async Task PersistInstancesAsync()
+    {
+        var models = PinnedInstances
+            .Select((vm, index) =>
+            {
+                vm.SortOrder = index;
+                return vm.ToModel();
+            })
+            .ToList();
+        await _instanceStore.SaveAsync(models).ConfigureAwait(true);
     }
 
     [RelayCommand]
-    private void Play()
+    private async Task CreateInstanceAsync()
     {
-        if (SelectedInstance.IsEmpty)
+        _instanceCounter++;
+        var name = $"Instance {_instanceCounter.ToString(CultureInfo.InvariantCulture)}";
+        var instance = new InstanceEntryViewModel(
+            id: Guid.NewGuid().ToString("N"),
+            name: name,
+            version: "Latest release",
+            loader: "Vanilla",
+            details: "Ready to configure");
+
+        PinnedInstances.Add(instance);
+        SelectedInstance = instance;
+        SelectedNav = "Home";
+        StatusText = $"Created {name}. Version and loader setup will be available in upcoming milestones.";
+
+        try
         {
-            StatusText = "No instance selected. Create or pin an instance first.";
+            await PersistInstancesAsync().ConfigureAwait(true);
+        }
+        catch (Exception ex)
+        {
+            StatusText = $"Created {name}, but could not save it: {ex.Message}";
+        }
+    }
+
+    [RelayCommand]
+    private async Task RemoveSelectedInstanceAsync()
+    {
+        if (SelectedInstance is null)
+        {
+            StatusText = "There is no instance to remove.";
             return;
         }
 
-        // Milestone 1-4 placeholder: real launch pipeline comes later.
-        IsLaunching = !IsLaunching;
-        PlayButtonText = IsLaunching ? "Preparing..." : "Play";
-        StatusText = IsLaunching
-            ? $"Preparing {SelectedInstance.Name}... (launch pipeline arrives in Milestone 4)"
+        var removed = SelectedInstance;
+        var index = PinnedInstances.IndexOf(removed);
+        PinnedInstances.Remove(removed);
+
+        if (PinnedInstances.Count == 0)
+        {
+            SelectedInstance = null;
+            StatusText = $"Removed {removed.Name}. Create a new instance to get started.";
+        }
+        else
+        {
+            var nextIndex = Math.Clamp(index, 0, PinnedInstances.Count - 1);
+            SelectedInstance = PinnedInstances[nextIndex];
+            StatusText = $"Removed {removed.Name}.";
+        }
+
+        try
+        {
+            await PersistInstancesAsync().ConfigureAwait(true);
+        }
+        catch (Exception ex)
+        {
+            StatusText = $"Removed {removed.Name}, but could not save changes: {ex.Message}";
+        }
+    }
+
+    [RelayCommand]
+    private async Task PlayAsync()
+    {
+        if (SelectedInstance is null)
+        {
+            await CreateInstanceAsync().ConfigureAwait(true);
+            return;
+        }
+
+        IsPreparingLaunch = !IsPreparingLaunch;
+        StatusText = IsPreparingLaunch
+            ? $"Preparing {SelectedInstance.Name}... Launching will be available in Milestone 4."
             : $"Ready to launch {SelectedInstance.Name}.";
     }
 
@@ -113,36 +268,90 @@ public partial class MainWindowViewModel : ViewModelBase
         }
 
         SelectedNav = destination;
-        StatusText = destination == "Home"
-            ? $"Selected {SelectedInstance.Name}."
-            : $"{destination} is coming in a later milestone.";
+        StatusText = destination switch
+        {
+            "Home" when SelectedInstance is null => "No instances yet. Create your first one to get started.",
+            "Home" => $"Selected {SelectedInstance.Name}.",
+            "Library" => "Library is coming soon. You can create and select instances from the dock for now.",
+            "Discover" => "Discover is coming soon. Modrinth and CurseForge integration arrives in Milestone 12.",
+            "Skins" => "Skins are coming soon. Skin management arrives in Milestone 13.",
+            "Servers" => "Servers are coming soon. Server list and quick-join arrive in Milestone 13.",
+            "Settings" => "Settings are coming soon. Full settings pages arrive in upcoming milestones.",
+            "Accounts" => "Account sign-in is coming soon. Microsoft authentication arrives in Milestone 3.",
+            _ => $"{destination} is coming soon."
+        };
+    }
+
+    [RelayCommand]
+    private void OpenInstanceSettings()
+    {
+        if (SelectedInstance is null)
+        {
+            StatusText = "Create an instance first, then you can configure it.";
+            Navigate("Library");
+            return;
+        }
+
+        SelectedNav = "Settings";
+        StatusText = $"Instance settings for {SelectedInstance.Name} will be available in Milestone 5.";
+    }
+
+    [RelayCommand]
+    private async Task SaveSettingsAsync()
+    {
+        try
+        {
+            await _configService.SaveAsync().ConfigureAwait(true);
+            StatusText = "Settings saved.";
+        }
+        catch (Exception ex)
+        {
+            StatusText = $"Could not save settings: {ex.Message}";
+        }
     }
 }
 
-public partial class InstanceSlotViewModel : ObservableObject
+public partial class InstanceEntryViewModel : ObservableObject
 {
-    public InstanceSlotViewModel(int slotNumber, string name, string version, string loader, string details, bool isSelected, bool isEmpty = false)
+    public InstanceEntryViewModel(string id, string name, string version, string loader, string details)
     {
-        SlotNumber = slotNumber;
+        Id = id;
         Name = name;
         Version = version;
         Loader = loader;
         Details = details;
-        IsSelected = isSelected;
-        IsEmpty = isEmpty;
     }
 
-    public int SlotNumber { get; }
+    public string Id { get; }
     public string Name { get; }
     public string Version { get; }
     public string Loader { get; }
     public string Details { get; }
-    public bool IsEmpty { get; }
+    public int SortOrder { get; set; }
 
     [ObservableProperty]
     public partial bool IsSelected { get; set; }
 
-    public string SlotLabel => SlotNumber.ToString(System.Globalization.CultureInfo.InvariantCulture);
-    public string DisplayName => IsEmpty ? "Empty" : Name;
-    public string ShortName => IsEmpty ? "+" : (Name.Length > 8 ? Name[..8] : Name);
+    public string Initial => string.IsNullOrWhiteSpace(Name) ? "?" : Name[..1].ToUpperInvariant();
+    public string ShortName => Name.Length > 10 ? Name[..10] : Name;
+
+    public static InstanceEntryViewModel FromModel(MinecraftInstance instance)
+    {
+        return new InstanceEntryViewModel(instance.Id, instance.Name, instance.MinecraftVersion, instance.Loader, "Ready to configure")
+        {
+            SortOrder = instance.SortOrder,
+        };
+    }
+
+    public MinecraftInstance ToModel()
+    {
+        return new MinecraftInstance
+        {
+            Id = Id,
+            Name = Name,
+            MinecraftVersion = Version,
+            Loader = Loader,
+            SortOrder = SortOrder,
+        };
+    }
 }

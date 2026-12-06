@@ -69,12 +69,19 @@ public sealed class ConfigService : IConfigService
         config.Updates ??= new UpdateConfig();
         config.Auth ??= new AuthConfig();
 
-        config.Ui.Theme = string.IsNullOrWhiteSpace(config.Ui.Theme) ? "Deepslate" : config.Ui.Theme;
+        config.Ui.Theme = string.IsNullOrWhiteSpace(config.Ui.Theme) ? "Midnight" : config.Ui.Theme;
         config.Ui.Language = string.IsNullOrWhiteSpace(config.Ui.Language) ? "system" : config.Ui.Language;
         config.Ui.WindowWidth = Math.Clamp(config.Ui.WindowWidth, 960, 10000);
         config.Ui.WindowHeight = Math.Clamp(config.Ui.WindowHeight, 600, 10000);
 
-        config.Animations.Preset = config.Animations.Preset is "Off" or "Subtle" or "Lively" ? config.Animations.Preset : "Subtle";
+        config.Animations.Preset = config.Animations.Preset switch
+        {
+            "Off" or "Smooth" or "Expressive" => config.Animations.Preset,
+            // migrate old names
+            "Subtle" => "Smooth",
+            "Lively" => "Expressive",
+            _ => "Smooth"
+        };
         config.Animations.SpeedMultiplier = Math.Clamp(config.Animations.SpeedMultiplier, 0.5, 2.0);
 
         config.Java.Mode = config.Java.Mode is "auto" or "system" ? config.Java.Mode : "auto";

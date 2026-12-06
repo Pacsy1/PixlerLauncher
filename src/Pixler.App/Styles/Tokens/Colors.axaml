@@ -1,82 +1,98 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-  <!-- Deepslate (default) theme tokens -->
-  <Color x:Key="DeepslateColor">#1B1D27</Color>
-  <Color x:Key="TuffColor">#252836</Color>
-  <Color x:Key="CobbleColor">#333748</Color>
-  <Color x:Key="BoneColor">#E9E6DD</Color>
-  <Color x:Key="AshColor">#9A9DB0</Color>
-  <Color x:Key="AmethystColor">#8F6CF2</Color>
-  <Color x:Key="GlowstoneColor">#F4B942</Color>
-  <Color x:Key="EmeraldColor">#4CC38A</Color>
-  <Color x:Key="RedstoneColor">#E5534B</Color>
-  <Color x:Key="LapisColor">#4C8DF6</Color>
+  <!-- Midnight (default) theme tokens - Dusk glass -->
+  <Color x:Key="BaseColor">#0D0F16</Color>
 
-  <!-- Derived neutrals / borders -->
-  <Color x:Key="BorderSubtleColor">#3B4052</Color>
-  <Color x:Key="BorderStrongColor">#565C73</Color>
-  <Color x:Key="BevelLightColor">#5A6078</Color>
-  <Color x:Key="BevelDarkColor">#14161F</Color>
-  <Color x:Key="SurfaceHoverColor">#3A3F52</Color>
-  <Color x:Key="SurfacePressedColor">#2A2E3D</Color>
-  <Color x:Key="SelectionBgColor">#3A2F66</Color>
-  <Color x:Key="TextOnGlowstoneColor">#2A1F00</Color>
-  <Color x:Key="HeroOverlayColor">#CC1B1D27</Color>
-  <Color x:Key="StatusBarColor">#171A24</Color>
-  <Color x:Key="HeroSkyTopColor">#3A4668</Color>
-  <Color x:Key="HeroSkyBottomColor">#5E6F8E</Color>
-  <Color x:Key="HeroLandTopColor">#6C7A6A</Color>
-  <Color x:Key="HeroLandBottomColor">#3E4B3D</Color>
-  <Color x:Key="HillAColor">#4E5A4D</Color>
-  <Color x:Key="HillBColor">#5A6658</Color>
-  <Color x:Key="HillCColor">#465145</Color>
-  <Color x:Key="HillDColor">#5C685A</Color>
-  <Color x:Key="HillEColor">#4A5648</Color>
-  <Color x:Key="HillFColor">#586456</Color>
-  <Color x:Key="HillGColor">#495548</Color>
-  <Color x:Key="HeroDimColor">#8C1B1D27</Color>
-  <Color x:Key="HeroBadgeColor">#66252836</Color>
+  <!-- Surfaces (white overlays with alpha) -->
+  <Color x:Key="Surface1Color">#0FFFFFFF</Color> <!-- 6% -->
+  <Color x:Key="Surface2Color">#17FFFFFF</Color> <!-- 9% -->
+  <Color x:Key="Surface3Color">#24FFFFFF</Color> <!-- 14% -->
+  <Color x:Key="SurfaceSolidColor">#1A1D28</Color>
 
-  <SolidColorBrush x:Key="DeepslateBrush" Color="{StaticResource DeepslateColor}" />
-  <SolidColorBrush x:Key="TuffBrush" Color="{StaticResource TuffColor}" />
-  <SolidColorBrush x:Key="CobbleBrush" Color="{StaticResource CobbleColor}" />
-  <SolidColorBrush x:Key="BoneBrush" Color="{StaticResource BoneColor}" />
-  <SolidColorBrush x:Key="AshBrush" Color="{StaticResource AshColor}" />
-  <SolidColorBrush x:Key="AmethystBrush" Color="{StaticResource AmethystColor}" />
-  <SolidColorBrush x:Key="GlowstoneBrush" Color="{StaticResource GlowstoneColor}" />
-  <SolidColorBrush x:Key="EmeraldBrush" Color="{StaticResource EmeraldColor}" />
-  <SolidColorBrush x:Key="RedstoneBrush" Color="{StaticResource RedstoneColor}" />
-  <SolidColorBrush x:Key="LapisBrush" Color="{StaticResource LapisColor}" />
+  <!-- Strokes -->
+  <Color x:Key="StrokeColor">#1AFFFFFF</Color> <!-- 10% -->
+  <Color x:Key="StrokeTopColor">#29FFFFFF</Color> <!-- 16% -->
+  <Color x:Key="StrokeStrongColor">#33FFFFFF</Color>
 
-  <SolidColorBrush x:Key="BorderSubtleBrush" Color="{StaticResource BorderSubtleColor}" />
-  <SolidColorBrush x:Key="BorderStrongBrush" Color="{StaticResource BorderStrongColor}" />
-  <SolidColorBrush x:Key="BevelLightBrush" Color="{StaticResource BevelLightColor}" />
-  <SolidColorBrush x:Key="BevelDarkBrush" Color="{StaticResource BevelDarkColor}" />
-  <SolidColorBrush x:Key="SurfaceHoverBrush" Color="{StaticResource SurfaceHoverColor}" />
-  <SolidColorBrush x:Key="SurfacePressedBrush" Color="{StaticResource SurfacePressedColor}" />
-  <SolidColorBrush x:Key="SelectionBgBrush" Color="{StaticResource SelectionBgColor}" />
-  <SolidColorBrush x:Key="TextOnGlowstoneBrush" Color="{StaticResource TextOnGlowstoneColor}" />
-  <SolidColorBrush x:Key="HeroOverlayBrush" Color="{StaticResource HeroOverlayColor}" />
-  <SolidColorBrush x:Key="StatusBarBrush" Color="{StaticResource StatusBarColor}" />
-  <SolidColorBrush x:Key="HillBrushA" Color="{StaticResource HillAColor}" />
-  <SolidColorBrush x:Key="HillBrushB" Color="{StaticResource HillBColor}" />
-  <SolidColorBrush x:Key="HillBrushC" Color="{StaticResource HillCColor}" />
-  <SolidColorBrush x:Key="HillBrushD" Color="{StaticResource HillDColor}" />
-  <SolidColorBrush x:Key="HillBrushE" Color="{StaticResource HillEColor}" />
-  <SolidColorBrush x:Key="HillBrushF" Color="{StaticResource HillFColor}" />
-  <SolidColorBrush x:Key="HillBrushG" Color="{StaticResource HillGColor}" />
-  <SolidColorBrush x:Key="HeroDimBrush" Color="{StaticResource HeroDimColor}" />
-  <SolidColorBrush x:Key="HeroBadgeBrush" Color="{StaticResource HeroBadgeColor}" />
+  <!-- Text -->
+  <Color x:Key="TextPrimaryColor">#F4F5FA</Color>
+  <Color x:Key="TextSecondaryColor">#A3FFFFFF</Color> <!-- 64% -->
+  <Color x:Key="TextTertiaryColor">#6BFFFFFF</Color> <!-- 42% -->
 
-  <!-- Semantic aliases -->
-  <SolidColorBrush x:Key="AppBackgroundBrush" Color="{StaticResource DeepslateColor}" />
-  <SolidColorBrush x:Key="PanelBackgroundBrush" Color="{StaticResource TuffColor}" />
-  <SolidColorBrush x:Key="RaisedBackgroundBrush" Color="{StaticResource CobbleColor}" />
-  <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource BoneColor}" />
-  <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource AshColor}" />
-  <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AmethystColor}" />
-  <SolidColorBrush x:Key="FocusBrush" Color="{StaticResource AmethystColor}" />
-  <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource EmeraldColor}" />
-  <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource RedstoneColor}" />
-  <SolidColorBrush x:Key="InfoBrush" Color="{StaticResource LapisColor}" />
+  <!-- Accent (Iris fallback; dynamic accent system comes later) -->
+  <Color x:Key="AccentColor">#7C6CFF</Color>
+  <Color x:Key="AccentHoverColor">#8D7FFF</Color>
+  <Color x:Key="AccentPressedColor">#695AD9</Color>
+  <Color x:Key="AccentSoftColor">#2E7C6CFF</Color> <!-- 18% -->
+  <Color x:Key="AccentGlowColor">#667C6CFF</Color> <!-- 40% -->
+  <Color x:Key="TextOnAccentColor">#FFFFFF</Color>
+
+  <!-- Status -->
+  <Color x:Key="SuccessColor">#3DD6A0</Color>
+  <Color x:Key="WarningColor">#FFB454</Color>
+  <Color x:Key="DangerColor">#FF6B7A</Color>
+  <Color x:Key="InfoColor">#5AB0FF</Color>
+
+  <!-- Backdrop / ambient placeholders -->
+  <Color x:Key="BackdropTopColor">#2A2348</Color>
+  <Color x:Key="BackdropMidColor">#1A1D30</Color>
+  <Color x:Key="BackdropBottomColor">#0D0F16</Color>
+  <Color x:Key="BackdropGlowColor">#4D5A4BC0</Color>
+
+  <SolidColorBrush x:Key="BaseBrush" Color="{StaticResource BaseColor}" />
+  <SolidColorBrush x:Key="Surface1Brush" Color="{StaticResource Surface1Color}" />
+  <SolidColorBrush x:Key="Surface2Brush" Color="{StaticResource Surface2Color}" />
+  <SolidColorBrush x:Key="Surface3Brush" Color="{StaticResource Surface3Color}" />
+  <SolidColorBrush x:Key="SurfaceSolidBrush" Color="{StaticResource SurfaceSolidColor}" />
+
+  <SolidColorBrush x:Key="StrokeBrush" Color="{StaticResource StrokeColor}" />
+  <SolidColorBrush x:Key="StrokeTopBrush" Color="{StaticResource StrokeTopColor}" />
+  <SolidColorBrush x:Key="StrokeStrongBrush" Color="{StaticResource StrokeStrongColor}" />
+
+  <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}" />
+  <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}" />
+  <SolidColorBrush x:Key="TextTertiaryBrush" Color="{StaticResource TextTertiaryColor}" />
+
+  <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}" />
+  <SolidColorBrush x:Key="AccentHoverBrush" Color="{StaticResource AccentHoverColor}" />
+  <SolidColorBrush x:Key="AccentPressedBrush" Color="{StaticResource AccentPressedColor}" />
+  <SolidColorBrush x:Key="AccentSoftBrush" Color="{StaticResource AccentSoftColor}" />
+  <SolidColorBrush x:Key="AccentGlowBrush" Color="{StaticResource AccentGlowColor}" />
+  <SolidColorBrush x:Key="TextOnAccentBrush" Color="{StaticResource TextOnAccentColor}" />
+
+  <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}" />
+  <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}" />
+  <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}" />
+  <SolidColorBrush x:Key="InfoBrush" Color="{StaticResource InfoColor}" />
+
+  <!-- Semantic aliases used by views -->
+  <SolidColorBrush x:Key="AppBackgroundBrush" Color="{StaticResource BaseColor}" />
+  <SolidColorBrush x:Key="PanelBackgroundBrush" Color="{StaticResource Surface1Color}" />
+  <SolidColorBrush x:Key="RaisedBackgroundBrush" Color="{StaticResource Surface2Color}" />
+  <SolidColorBrush x:Key="BorderSubtleBrush" Color="{StaticResource StrokeColor}" />
+  <SolidColorBrush x:Key="BorderStrongBrush" Color="{StaticResource StrokeStrongColor}" />
+  <SolidColorBrush x:Key="FocusBrush" Color="{StaticResource AccentColor}" />
+  <SolidColorBrush x:Key="SelectionBgBrush" Color="{StaticResource AccentSoftColor}" />
+
+  <!-- Legacy names mapped for compatibility during transition -->
+  <SolidColorBrush x:Key="DeepslateBrush" Color="{StaticResource BaseColor}" />
+  <SolidColorBrush x:Key="TuffBrush" Color="{StaticResource SurfaceSolidColor}" />
+  <SolidColorBrush x:Key="CobbleBrush" Color="{StaticResource Surface2Color}" />
+  <SolidColorBrush x:Key="BoneBrush" Color="{StaticResource TextPrimaryColor}" />
+  <SolidColorBrush x:Key="AshBrush" Color="{StaticResource TextSecondaryColor}" />
+  <SolidColorBrush x:Key="AmethystBrush" Color="{StaticResource AccentColor}" />
+  <SolidColorBrush x:Key="GlowstoneBrush" Color="{StaticResource AccentColor}" />
+  <SolidColorBrush x:Key="TextOnGlowstoneBrush" Color="{StaticResource TextOnAccentColor}" />
+  <SolidColorBrush x:Key="BevelLightBrush" Color="{StaticResource StrokeTopColor}" />
+  <SolidColorBrush x:Key="BevelDarkBrush" Color="#33000000" />
+  <SolidColorBrush x:Key="StatusBarBrush" Color="#0AFFFFFF" />
+  <SolidColorBrush x:Key="HeroBadgeBrush" Color="#14FFFFFF" />
+  <SolidColorBrush x:Key="HeroDimBrush" Color="#6610141D" />
+  <SolidColorBrush x:Key="HillBrushA" Color="#5A6A8A" />
+  <SolidColorBrush x:Key="HillBrushB" Color="#6A7A98" />
+  <SolidColorBrush x:Key="HillBrushC" Color="#4E5E7A" />
+  <SolidColorBrush x:Key="HillBrushD" Color="#657592" />
+  <SolidColorBrush x:Key="HillBrushE" Color="#566686" />
+  <SolidColorBrush x:Key="HillBrushF" Color="#6B7B96" />
+  <SolidColorBrush x:Key="HillBrushG" Color="#52627E" />
 </ResourceDictionary>

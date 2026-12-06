@@ -15,6 +15,7 @@
                 <ResourceInclude Source="avares://Pixler.App/Styles/Tokens/Colors.axaml" />
                 <ResourceInclude Source="avares://Pixler.App/Styles/Tokens/Metrics.axaml" />
                 <ResourceInclude Source="avares://Pixler.App/Styles/Tokens/Typography.axaml" />
+                <ResourceInclude Source="avares://Pixler.App/Styles/Tokens/Icons.axaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>
